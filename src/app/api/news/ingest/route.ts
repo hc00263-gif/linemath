@@ -5,6 +5,7 @@ import { classifyItems } from "@/lib/news/classify";
 import { notifyMajorItems } from "@/lib/news/push";
 import { safeEqual } from "@/lib/security";
 import { checkPriceAlerts, type CheckSummary } from "@/lib/alerts/store";
+import { gradePickem } from "@/lib/pickem/store";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -37,6 +38,13 @@ export async function POST(request: NextRequest) {
     console.error(`[alerts] check failed: ${err instanceof Error ? err.message : String(err)}`);
     alerts = { error: "alert check failed" };
   }
+  let pickem: Awaited<ReturnType<typeof gradePickem>> | { error: string };
+  try {
+    pickem = await gradePickem();
+  } catch (err) {
+    console.error(`[pickem] grading failed: ${err instanceof Error ? err.message : String(err)}`);
+    pickem = { error: "grading failed" };
+  }
 
   try {
     const fetched = await fetchAllSources();
@@ -57,10 +65,11 @@ export async function POST(request: NextRequest) {
       new: unseen.length,
       major: classified.filter((item) => item.isMajor === true).length,
       alerts,
+      pickem,
     });
   } catch (err) {
     console.error(`[news] ingest run failed: ${err instanceof Error ? err.message : String(err)}`);
-    return NextResponse.json({ error: "Ingest run failed" }, { status: 500 });
+    return NextResponse.json({ error: "Ingest run failed", alerts, pickem }, { status: 500 });
   }
 }
 

@@ -20,7 +20,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   },
   {
     slug: "betting-odds-calculator",
-    title: "Betting Odds Calculator — Payout & Profit",
+    title: "Betting Odds Calculator — Bet Payout & Profit",
     shortTitle: "Betting Odds Calculator",
     description: "Enter a stake and odds to see payout, profit, and implied win probability.",
     metaDescription: "Free betting odds calculator: enter your stake and American, decimal or fractional odds to see your payout, profit and implied win probability.",
@@ -143,7 +143,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   },
   {
     slug: "spread-to-moneyline-calculator",
-    title: "Spread to Moneyline Converter — NFL & NBA",
+    title: "Point Spread Calculator — Spread to Moneyline, NFL & NBA",
     shortTitle: "Spread ↔ Moneyline",
     description: "Estimate the fair moneyline for any NFL or NBA spread, or the spread behind a moneyline.",
     metaDescription: "Spread to moneyline converter: estimate the fair moneyline for any NFL or NBA point spread, or work out the spread implied by a moneyline.",

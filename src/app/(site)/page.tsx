@@ -45,6 +45,7 @@ const READOUTS: Record<string, { input: string; output: string; tone?: "positive
   calendar: { input: "NBA · NFL · NHL · MLB", output: "+ 4 majors" },
   matches: { input: "Search by team", output: "live lookup" },
   players: { input: "NFL · Mahomes", output: "QB, KC" },
+  pickem: { input: "+200 dog wins", output: "20 pts", tone: "positive" },
 };
 
 export default async function Home() {

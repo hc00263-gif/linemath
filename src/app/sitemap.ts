@@ -13,7 +13,7 @@ export const revalidate = 3600;
 type Entry = MetadataRoute.Sitemap[number];
 
 /** Sports pages backed by demo data are deliberately noindex and therefore left out (/calendar, /matches). */
-const SPORTS_INDEXABLE = ["/players", "/news", "/best-odds", "/best-odds/arbs", "/best-odds/outliers"];
+const SPORTS_INDEXABLE = ["/pickem", "/players", "/news", "/best-odds", "/best-odds/arbs", "/best-odds/outliers"];
 const INFO_PAGES = ["/quiz", "/about", "/guides", "/odds", "/embed", "/responsible-gambling", "/advertising-disclosure", "/terms", "/privacy"];
 
 /**

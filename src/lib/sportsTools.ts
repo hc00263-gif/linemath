@@ -14,6 +14,12 @@ export const SPORTS_TOOLS: SportsToolMeta[] = [
     description: "Compare NFL, NBA, NHL, college football, UFC and soccer odds across sportsbooks: the best price on every side, plus an arbitrage finder and outlier lines.",
   },
   {
+    slug: "pickem",
+    title: "Free Pick'em Contest — Pick Winners, Beat the Odds",
+    shortTitle: "Pick'em Contest",
+    description: "A free weekly contest: pick winners with just a nickname. Underdogs score more, exactly like the real line.",
+  },
+  {
     slug: "calendar",
     title: "Sports Calendar — NBA, NFL, NHL, MLB & Tennis Majors",
     shortTitle: "Calendar",
