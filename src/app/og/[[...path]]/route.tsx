@@ -25,6 +25,10 @@ async function cardFor(path: string[]): Promise<{ card: OgCard; maxAge: number }
   const [first, second, third] = path;
   if (!first || first === "home") return { card: HOME, maxAge: DAY };
 
+  if (first === "quiz") {
+    return { card: { kicker: "Odds IQ quiz", title: "How sharp is your betting math?", subtitle: "Ten quick questions on odds, parlays, vig and break-even rates." }, maxAge: DAY };
+  }
+
   const calc = CALCULATORS.find((c) => c.slug === first);
   if (calc && !second) return { card: { kicker: "Free calculator", title: calc.shortTitle, subtitle: calc.description }, maxAge: DAY };
 

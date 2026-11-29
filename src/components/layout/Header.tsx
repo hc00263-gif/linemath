@@ -44,6 +44,9 @@ export function Header() {
           <Link href="/guides" className="inline-flex min-h-11 items-center rounded-md px-2.5 py-1.5 text-ink-dim transition-colors hover:bg-fill hover:text-ink">
             Guides
           </Link>
+          <Link href="/quiz" className="inline-flex min-h-11 items-center rounded-md px-2.5 py-1.5 text-ink-dim transition-colors hover:bg-fill hover:text-ink">
+            Quiz
+          </Link>
         </nav>
       </div>
     </header>
