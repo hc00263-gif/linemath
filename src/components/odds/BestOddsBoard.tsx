@@ -7,6 +7,7 @@ import type { OddsFormat } from "@/lib/odds/convert";
 import { OddsFormatToggle } from "@/components/ui/OddsFormatToggle";
 import { bookLabel } from "@/lib/hub/leagues";
 import { formatEt, formatLine, formatPrice } from "@/lib/hub/format";
+import { SlipPriceButton } from "./SlipPriceButton";
 import type { HubBoard, HubSide, MarketKey } from "@/lib/hub/types";
 
 const MARKETS: { key: MarketKey; label: string }[] = [
@@ -83,9 +84,9 @@ export function BestOddsBoard({ board }: { board: HubBoard }) {
                           <span className="text-sm font-medium">{sideLabel(side, market)}</span>
                           <span className="flex items-center gap-2.5 text-right">
                             <span className="text-xs text-ink-dim">{bookLabel(side.best.book)}</span>
-                            <span className="min-w-16 rounded-md bg-fill px-2 py-1 text-center font-mono text-sm font-semibold text-accent">
+                            <SlipPriceButton leg={{ key: `${gamePath(board.league, game)}#${market}`, label: market === "h2h" ? `${side.selection} moneyline` : sideLabel(side, market), matchup: `${game.away} vs ${game.home}`, gamePath: gamePath(board.league, game), decimal: side.best.decimal, book: side.best.book }}>
                               {formatPrice(side.best.decimal, format)}
-                            </span>
+                            </SlipPriceButton>
                           </span>
                         </div>
                         {books.length > 1 && (

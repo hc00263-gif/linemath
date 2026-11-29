@@ -4,6 +4,7 @@ import { filterUnseen, isStoreConfigured, saveItems } from "@/lib/news/store";
 import { classifyItems } from "@/lib/news/classify";
 import { notifyMajorItems } from "@/lib/news/push";
 import { safeEqual } from "@/lib/security";
+import { checkPriceAlerts, type CheckSummary } from "@/lib/alerts/store";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -28,6 +29,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "News store is not configured (missing Upstash env vars)" }, { status: 500 });
   }
 
+  // Price alerts ride on this every-5-minutes schedule rather than a second cron and secret.
+  let alerts: CheckSummary | { error: string };
+  try {
+    alerts = await checkPriceAlerts();
+  } catch (err) {
+    console.error(`[alerts] check failed: ${err instanceof Error ? err.message : String(err)}`);
+    alerts = { error: "alert check failed" };
+  }
+
   try {
     const fetched = await fetchAllSources();
     const unseen = await filterUnseen(fetched);
@@ -46,6 +56,7 @@ export async function POST(request: NextRequest) {
       fetched: fetched.length,
       new: unseen.length,
       major: classified.filter((item) => item.isMajor === true).length,
+      alerts,
     });
   } catch (err) {
     console.error(`[news] ingest run failed: ${err instanceof Error ? err.message : String(err)}`);

@@ -102,7 +102,7 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
       <p className="max-w-[70ch] text-sm leading-relaxed">{gameSummary(game)}</p>
 
       <Freshness updated={board.updated} />
-      <GameOdds markets={markets} />
+      <GameOdds markets={markets} game={{ league: info.slug, slug: gameSlug(game), path, matchup: `${game.away} vs ${game.home}` }} />
 
       <section className="flex flex-col gap-3 rounded-xl border border-line p-4 text-sm">
         <h2 className="font-semibold">Work the numbers</h2>

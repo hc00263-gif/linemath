@@ -1,33 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addSubscription, isPushConfigured, removeSubscription, underRateLimit, PushSubscriptionJson } from "@/lib/news/push";
-import { clientIp, isAllowedPushEndpoint } from "@/lib/security";
+import { clientIp, isAllowedPushEndpoint, parsePushSubscription, readSmallJson } from "@/lib/security";
 
 const MAX_BODY_BYTES = 4096;
 /** Sign-up and sign-out calls allowed per IP per hour; a real browser needs one or two. */
 const HOURLY_LIMIT = 20;
 
-async function readJson(request: NextRequest): Promise<unknown> {
-  const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) throw new Error("too large");
-  return JSON.parse(text);
-}
-
 export const dynamic = "force-dynamic";
 
 function isValidSubscription(body: unknown): body is { subscription: PushSubscriptionJson } {
-  if (!body || typeof body !== "object") return false;
-  const sub = (body as { subscription?: unknown }).subscription;
-  if (!sub || typeof sub !== "object") return false;
-  const { endpoint, keys } = sub as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
-  return (
-    typeof endpoint === "string" &&
-    isAllowedPushEndpoint(endpoint) &&
-    !!keys &&
-    typeof keys.p256dh === "string" &&
-    typeof keys.auth === "string" &&
-    keys.p256dh.length <= 256 &&
-    keys.auth.length <= 64
-  );
+  return !!body && typeof body === "object" && parsePushSubscription((body as { subscription?: unknown }).subscription) != null;
 }
 
 /** Registers a browser's push subscription so it receives major breaking-news alerts. */
@@ -40,14 +22,14 @@ export async function POST(request: NextRequest) {
   }
   let body: unknown;
   try {
-    body = await readJson(request);
+    body = await readSmallJson(request, MAX_BODY_BYTES);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
   if (!isValidSubscription(body)) {
     return NextResponse.json({ error: "Missing or malformed subscription" }, { status: 400 });
   }
-  await addSubscription(body.subscription);
+  await addSubscription(parsePushSubscription(body.subscription)!);
   return NextResponse.json({ ok: true });
 }
 
@@ -61,7 +43,7 @@ export async function DELETE(request: NextRequest) {
   }
   let body: unknown;
   try {
-    body = await readJson(request);
+    body = await readSmallJson(request, MAX_BODY_BYTES);
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }

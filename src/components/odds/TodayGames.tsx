@@ -7,6 +7,7 @@ import { OddsFormatToggle } from "@/components/ui/OddsFormatToggle";
 import { bookLabel } from "@/lib/hub/leagues";
 import { formatEt, formatPrice } from "@/lib/hub/format";
 import type { TodayLeague } from "@/lib/hub/today";
+import { SlipPriceButton } from "./SlipPriceButton";
 import { gamePath } from "@/lib/hub/slugs";
 
 export function TodayGames({ leagues, updatedLabel }: { leagues: TodayLeague[]; updatedLabel: string }) {
@@ -58,9 +59,9 @@ export function TodayGames({ leagues, updatedLabel }: { leagues: TodayLeague[]; 
                   <span className="truncate">{s.label}</span>
                   <span className="flex shrink-0 items-center gap-2">
                     <span className="text-xs text-ink-dim">{bookLabel(s.book)}</span>
-                    <span className="min-w-16 rounded-md bg-fill px-2 py-1 text-center font-mono text-sm font-semibold text-accent">
+                    <SlipPriceButton leg={{ key: `${gamePath(league.slug, g)}#h2h`, label: `${s.label} moneyline`, matchup: `${g.away} vs ${g.home}`, gamePath: gamePath(league.slug, g), decimal: s.decimal, book: s.book }}>
                       {formatPrice(s.decimal, format)}
-                    </span>
+                    </SlipPriceButton>
                   </span>
                 </li>
               ))}

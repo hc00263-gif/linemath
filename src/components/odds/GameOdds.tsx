@@ -7,6 +7,8 @@ import { bookLabel } from "@/lib/hub/leagues";
 import { formatLine, formatPrice } from "@/lib/hub/format";
 import type { HubSide, MarketKey } from "@/lib/hub/types";
 import type { FairLine } from "@/lib/hub/games";
+import { SlipPriceButton } from "./SlipPriceButton";
+import { PriceAlertControl } from "./PriceAlertControl";
 
 export interface GameMarket {
   key: MarketKey;
@@ -21,7 +23,14 @@ function sideLabel(side: HubSide, market: MarketKey): string {
 }
 
 /** Every main market for one game: best price per side, the no-vig fair price, the edge, and every book. */
-export function GameOdds({ markets }: { markets: GameMarket[] }) {
+export interface GameRef {
+  league: string;
+  slug: string;
+  path: string;
+  matchup: string;
+}
+
+export function GameOdds({ markets, game }: { markets: GameMarket[]; game: GameRef }) {
   const [format, setFormat] = useState<OddsFormat>("american");
 
   return (
@@ -55,9 +64,9 @@ export function GameOdds({ markets }: { markets: GameMarket[] }) {
                       <span className="text-sm font-medium">{sideLabel(side, m.key)}</span>
                       <span className="flex items-center gap-2.5">
                         <span className="text-xs text-ink-dim">{bookLabel(side.best.book)}</span>
-                        <span className="min-w-16 rounded-md bg-fill px-2 py-1 text-center font-mono text-sm font-semibold text-accent">
+                        <SlipPriceButton leg={{ key: `${game.path}#${m.key}`, label: m.key === "h2h" ? `${side.selection} moneyline` : sideLabel(side, m.key), matchup: game.matchup, gamePath: game.path, decimal: side.best.decimal, book: side.best.book }}>
                           {formatPrice(side.best.decimal, format)}
-                        </span>
+                        </SlipPriceButton>
                       </span>
                     </div>
                     {p != null && (
@@ -74,6 +83,17 @@ export function GameOdds({ markets }: { markets: GameMarket[] }) {
                         )}
                       </p>
                     )}
+                    <PriceAlertControl
+                      league={game.league}
+                      game={game.slug}
+                      gamePath={game.path}
+                      matchup={game.matchup}
+                      market={m.key}
+                      selection={side.selection}
+                      point={side.point ?? null}
+                      label={sideLabel(side, m.key)}
+                      bestDecimal={side.best.decimal}
+                    />
                     {books.length > 1 && (
                       <details className="mt-1.5 text-xs text-ink-dim">
                         <summary className="cursor-pointer py-1 select-none hover:text-ink">Compare {books.length} books</summary>

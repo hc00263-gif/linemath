@@ -39,3 +39,25 @@ export function safeEqual(provided: string | null | undefined, expected: string)
 export function clientIp(headers: Headers): string {
   return headers.get("x-real-ip") ?? headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 }
+
+export interface PushSubscriptionShape {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+}
+
+/** A browser push subscription from untrusted JSON, or null. Only real push-service endpoints pass. */
+export function parsePushSubscription(value: unknown): PushSubscriptionShape | null {
+  if (!value || typeof value !== "object") return null;
+  const { endpoint, keys } = value as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
+  if (typeof endpoint !== "string" || !isAllowedPushEndpoint(endpoint)) return null;
+  if (!keys || typeof keys.p256dh !== "string" || typeof keys.auth !== "string") return null;
+  if (keys.p256dh.length > 256 || keys.auth.length > 64) return null;
+  return { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } };
+}
+
+/** Reads a small JSON body, rejecting anything over `maxBytes`. */
+export async function readSmallJson(request: Request, maxBytes = 4096): Promise<unknown> {
+  const text = await request.text();
+  if (text.length > maxBytes) throw new Error("Body too large");
+  return JSON.parse(text);
+}

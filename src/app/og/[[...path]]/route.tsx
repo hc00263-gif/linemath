@@ -7,6 +7,7 @@ import { getHubBoard } from "@/lib/hub/store";
 import { findGame, findTeam, mainLine, upcomingGames } from "@/lib/hub/games";
 import { formatEt, formatPrice } from "@/lib/hub/format";
 import { renderOgCard, type OgCard } from "@/lib/og";
+import { isResultCardTool, resultCard } from "@/lib/shareCards";
 
 const HOME: OgCard = {
   kicker: "Free betting tools",
@@ -87,8 +88,13 @@ async function cardFor(path: string[]): Promise<{ card: OgCard; maxAge: number }
   return { card: HOME, maxAge: DAY };
 }
 
-export async function GET(_request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
   const { path = [] } = await params;
+  // /og/result/<tool>?<inputs>: a shared calculator result, recomputed from the numbers in the link.
+  if (path[0] === "result" && path[1] && isResultCardTool(path[1])) {
+    const card = resultCard(path[1], new URL(request.url).searchParams);
+    if (card) return renderOgCard(card, { headers: { "Cache-Control": "public, max-age=31536000, immutable" } });
+  }
   const { card, maxAge } = await cardFor(path.slice(0, 3));
   return renderOgCard(card, { headers: { "Cache-Control": `public, max-age=${maxAge}, s-maxage=${maxAge}` } });
 }
