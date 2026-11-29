@@ -6,14 +6,16 @@ import { findGame, gameSlug, mainLine, upcomingGames } from "@/lib/hub/games";
 import { parseHubTime } from "@/lib/hub/slugs";
 import type { HubGame } from "@/lib/hub/types";
 import { checkNickname, pickPoints, previousWeekId, weekId } from "./rules";
+import { createScoreSources } from "./results";
 
 /**
  * Free nickname pick'em. Players pick moneyline winners; a correct pick scores the profit a $10 bet
  * would have made at the price when it was picked. No money, no prizes, no accounts: a player is a
  * random token kept in their browser plus a public nickname.
  *
- * Final scores are read from `results:v1:<league>` (a hash of game slug -> {home, away, homeScore,
- * awayScore, final}). Whatever feed fills that key grades the contest; until then picks stay pending.
+ * Final scores come from `results:v1:<league>` (a hash of game slug -> {home, away, homeScore, awayScore,
+ * final}) first, then the free public feeds in ./results.ts in order. A score found in a feed is saved to
+ * that key, so each game is looked up once.
  */
 
 export const MAX_PICKS_PER_WEEK = 100;
@@ -230,8 +232,9 @@ export function winnerOf(score: FinalScore | null | undefined): string | "void" 
  * Grades every picked game in this week and last week that should be over and has a final score.
  * Safe to run repeatedly: each game is graded once.
  */
-export async function gradePickem(now: Date = new Date()): Promise<{ graded: number; pending: number }> {
-  const summary = { graded: 0, pending: 0 };
+export async function gradePickem(now: Date = new Date()): Promise<{ graded: number; pending: number; sources: Record<string, number> }> {
+  const summary = { graded: 0, pending: 0, sources: {} as Record<string, number> };
+  const findFinal = createScoreSources();
   if (!isPickemConfigured()) return summary;
   const r = redis();
   const thisWeek = weekId(now);
@@ -243,7 +246,17 @@ export async function gradePickem(now: Date = new Date()): Promise<{ graded: num
       if (parseHubTime(g.start).getTime() + GRADE_AFTER_HOURS * 3_600_000 > now.getTime()) continue;
       if (await r.sismember(K.graded, gameKey)) continue;
       const scoreRaw = await r.hget(K.results(g.league), g.slug);
-      const winner = winnerOf(scoreRaw ? parse<FinalScore>(scoreRaw) : null);
+      let score = scoreRaw ? parse<FinalScore>(scoreRaw) : null;
+      let source = "results";
+      if (!score?.final) {
+        const found = await findFinal({ league: g.league, home: g.home, away: g.away, start: g.start });
+        if (found) {
+          score = found.score;
+          source = found.source;
+          await r.hset(K.results(g.league), { [g.slug]: JSON.stringify(found.score) });
+        }
+      }
+      const winner = winnerOf(score);
       if (!winner) {
         summary.pending++;
         continue;
@@ -263,6 +276,7 @@ export async function gradePickem(now: Date = new Date()): Promise<{ graded: num
       }
       await r.sadd(K.graded, gameKey);
       summary.graded++;
+      summary.sources[source] = (summary.sources[source] ?? 0) + 1;
     }
   }
   return summary;
