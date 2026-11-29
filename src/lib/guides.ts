@@ -49,6 +49,42 @@ export const GUIDES: GuideMeta[] = [
     description: "What -3.5 and +3.5 mean, how pushes work on whole-number spreads, and how a spread maps to an approximate moneyline.",
     calculators: ["spread-to-moneyline-calculator", "implied-probability-calculator"],
   },
+  {
+    slug: "what-is-hedging",
+    title: "What Is Hedging a Bet? How to Lock In Profit",
+    description: "How hedging works on futures, parlays and live bets, how to find the exact hedge stake for an equal profit, and when hedging is worth it.",
+    calculators: ["hedge-calculator", "arbitrage-calculator"],
+  },
+  {
+    slug: "how-teasers-work",
+    title: "How Teasers Work (and When They Are Worth It)",
+    description: "What a teaser is, how moving the line by 6 points changes the odds, the win rate each leg needs to break even, and why key numbers matter.",
+    calculators: ["teaser-calculator", "parlay-calculator"],
+  },
+  {
+    slug: "moneyline-vs-spread",
+    title: "Moneyline vs Point Spread: Which Bet Should You Make?",
+    description: "The difference between a moneyline and a spread bet, how each pays out, how they relate to each other, and when one is the better choice.",
+    calculators: ["spread-to-moneyline-calculator", "betting-odds-calculator"],
+  },
+  {
+    slug: "what-is-a-round-robin-bet",
+    title: "What Is a Round Robin Bet?",
+    description: "How a round robin splits your picks into every possible parlay, what it costs, and how the payout changes when some of your picks lose.",
+    calculators: ["round-robin-calculator", "parlay-calculator"],
+  },
+  {
+    slug: "how-to-use-bonus-bets",
+    title: "How to Turn Bonus Bets Into Cash",
+    description: "Why a sportsbook bonus bet is worth less than cash, how to hedge one to lock in about 60-75% of its value, and which odds to use.",
+    calculators: ["bonus-bet-calculator", "hedge-calculator"],
+  },
+  {
+    slug: "what-is-arbitrage-betting",
+    title: "What Is Arbitrage Betting?",
+    description: "How an arbitrage (arb) works, how to split your stake for an equal payout, how big arbs usually are, and the practical risks that come with them.",
+    calculators: ["arbitrage-calculator", "vig-calculator"],
+  },
 ];
 
 export function getGuide(slug: string): GuideMeta | undefined {

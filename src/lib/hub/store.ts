@@ -16,6 +16,9 @@ function getClient(): Redis {
     client = new Redis({
       url: process.env.UPSTASH_REDIS_REST_URL!,
       token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+      // The client defaults to fetch(..., { cache: "no-store" }), which makes Next render every page that
+      // reads the board on each request. "default" leaves caching to the page's own revalidate window.
+      cache: "default",
     });
   }
   return client;

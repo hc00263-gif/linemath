@@ -9,9 +9,9 @@ export interface SportsToolMeta {
 export const SPORTS_TOOLS: SportsToolMeta[] = [
   {
     slug: "best-odds",
-    title: "Best Odds Today — Compare NFL, NBA & NHL Lines Across Sportsbooks",
+    title: "Best Odds Today — Compare Lines Across Sportsbooks",
     shortTitle: "Best Odds",
-    description: "The best price on every side of every game across sportsbooks, plus an arbitrage finder and outlier lines.",
+    description: "Compare NFL, NBA, NHL, college football, UFC and soccer odds across sportsbooks: the best price on every side, plus an arbitrage finder and outlier lines.",
   },
   {
     slug: "calendar",

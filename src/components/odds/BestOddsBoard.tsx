@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { gamePath } from "@/lib/hub/slugs";
 import type { OddsFormat } from "@/lib/odds/convert";
 import { OddsFormatToggle } from "@/components/ui/OddsFormatToggle";
 import { bookLabel } from "@/lib/hub/leagues";
@@ -62,7 +64,9 @@ export function BestOddsBoard({ board }: { board: HubBoard }) {
             <li key={game.id} className="rounded-xl border border-line bg-surface p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold tracking-tight">
-                  {game.away} <span className="font-normal text-ink-dim">at</span> {game.home}
+                  <Link href={gamePath(board.league, game)} className="hover:text-accent hover:underline">
+                    {game.away} <span className="font-normal text-ink-dim">at</span> {game.home}
+                  </Link>
                 </h3>
                 <span className="font-mono text-xs text-ink-dim">{formatEt(game.start)}</span>
               </div>

@@ -7,6 +7,7 @@ import { getHubBoard, isHubConfigured } from "@/lib/hub/store";
 import { BestOddsBoard } from "@/components/odds/BestOddsBoard";
 import { Freshness, NoData, PriceDisclaimer } from "@/components/odds/Freshness";
 import { OddsSubnav } from "@/components/odds/OddsSubnav";
+import { listTeams, teamPath, upcomingGames } from "@/lib/hub/games";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -50,6 +51,20 @@ export default async function LeagueOddsPage({ params }: { params: Promise<{ lea
         <>
           <Freshness updated={board.updated} />
           <BestOddsBoard board={board} />
+          {listTeams({ ...board, games: upcomingGames(board) }).length > 0 && (
+            <section className="flex flex-col gap-2">
+              <h2 className="text-base font-semibold">{info.label} team odds</h2>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+                {listTeams({ ...board, games: upcomingGames(board) }).map((t) => (
+                  <li key={t.slug}>
+                    <Link href={teamPath(info.slug, t.name)} className="text-ink-dim underline-offset-2 hover:text-ink hover:underline">
+                      {t.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </>
       ) : (
         <>

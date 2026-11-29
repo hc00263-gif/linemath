@@ -7,6 +7,7 @@ import { OddsFormatToggle } from "@/components/ui/OddsFormatToggle";
 import { bookLabel } from "@/lib/hub/leagues";
 import { formatEt, formatPrice } from "@/lib/hub/format";
 import type { TodayLeague } from "@/lib/hub/today";
+import { gamePath } from "@/lib/hub/slugs";
 
 export function TodayGames({ leagues, updatedLabel }: { leagues: TodayLeague[]; updatedLabel: string }) {
   const [active, setActive] = useState(leagues[0]?.slug ?? "");
@@ -45,7 +46,9 @@ export function TodayGames({ leagues, updatedLabel }: { leagues: TodayLeague[]; 
           <li key={g.id} className="rounded-xl border border-line bg-surface p-4">
             <div className="mb-2.5 flex items-baseline justify-between gap-3">
               <h3 className="text-sm font-semibold tracking-tight">
-                {g.away} <span className="font-normal text-ink-dim">at</span> {g.home}
+                <Link href={gamePath(league.slug, g)} className="hover:text-accent hover:underline">
+                  {g.away} <span className="font-normal text-ink-dim">at</span> {g.home}
+                </Link>
               </h3>
               <span className="shrink-0 font-mono text-xs text-ink-dim">{formatEt(g.start)}</span>
             </div>

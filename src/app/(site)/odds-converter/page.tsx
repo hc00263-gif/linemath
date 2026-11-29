@@ -7,7 +7,7 @@ import { getCalculator } from "@/lib/calculators";
 
 const meta = getCalculator("odds-converter")!;
 
-export const metadata: Metadata = pageMetadata({ title: meta.title, description: meta.description, path: `/${meta.slug}` });
+export const metadata: Metadata = pageMetadata({ title: meta.title, description: meta.metaDescription ?? meta.description, path: `/${meta.slug}` });
 
 const faq = [
   {
