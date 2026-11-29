@@ -3,6 +3,7 @@ import { fetchAllSources } from "@/lib/news/rss";
 import { filterUnseen, isStoreConfigured, saveItems } from "@/lib/news/store";
 import { classifyItems } from "@/lib/news/classify";
 import { notifyMajorItems } from "@/lib/news/push";
+import { safeEqual } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "NEWS_INGEST_SECRET is not configured" }, { status: 500 });
   }
   const provided = request.headers.get("x-news-ingest-secret");
-  if (provided !== expected) {
+  if (!safeEqual(provided, expected)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

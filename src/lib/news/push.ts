@@ -54,6 +54,20 @@ export async function addSubscription(subscription: PushSubscriptionJson): Promi
   await redis.hset(SUBSCRIBERS_KEY, { [subscriptionKey(subscription.endpoint)]: JSON.stringify(subscription) });
 }
 
+/** Fixed-window rate limit backed by Redis: true while `key` has been hit at most `limit` times in
+ * the current window. Fails open if Redis errors, since a missed limit is better than a broken signup. */
+export async function underRateLimit(key: string, limit: number, windowSeconds: number): Promise<boolean> {
+  try {
+    const redis = getClient();
+    const bucket = `ratelimit:${key}:${Math.floor(Date.now() / 1000 / windowSeconds)}`;
+    const count = await redis.incr(bucket);
+    if (count === 1) await redis.expire(bucket, windowSeconds);
+    return count <= limit;
+  } catch {
+    return true;
+  }
+}
+
 export async function removeSubscription(endpoint: string): Promise<void> {
   const redis = getClient();
   await redis.hdel(SUBSCRIBERS_KEY, subscriptionKey(endpoint));
