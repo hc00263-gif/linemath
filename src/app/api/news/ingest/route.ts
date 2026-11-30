@@ -6,6 +6,8 @@ import { notifyMajorItems } from "@/lib/news/push";
 import { safeEqual } from "@/lib/security";
 import { checkPriceAlerts, type CheckSummary } from "@/lib/alerts/store";
 import { gradePickem } from "@/lib/pickem/store";
+import { recordLineHistory } from "@/lib/hub/history";
+import { snapshotFutures } from "@/lib/futures/store";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -46,6 +48,23 @@ export async function POST(request: NextRequest) {
     pickem = { error: "grading failed" };
   }
 
+  // Line movement: one snapshot per changed game each time the odds hub publishes a board.
+  let lines: Awaited<ReturnType<typeof recordLineHistory>> | { error: string };
+  try {
+    lines = await recordLineHistory();
+  } catch (err) {
+    console.error(`[lines] history failed: ${err instanceof Error ? err.message : String(err)}`);
+    lines = { error: "line history failed" };
+  }
+  // Championship odds: one stored snapshot per market per day, for the weekly movement column.
+  let futures: Awaited<ReturnType<typeof snapshotFutures>> | { error: string };
+  try {
+    futures = await snapshotFutures();
+  } catch (err) {
+    console.error(`[futures] snapshot failed: ${err instanceof Error ? err.message : String(err)}`);
+    futures = { error: "futures snapshot failed" };
+  }
+
   try {
     const fetched = await fetchAllSources();
     const unseen = await filterUnseen(fetched);
@@ -66,10 +85,12 @@ export async function POST(request: NextRequest) {
       major: classified.filter((item) => item.isMajor === true).length,
       alerts,
       pickem,
+      lines,
+      futures,
     });
   } catch (err) {
     console.error(`[news] ingest run failed: ${err instanceof Error ? err.message : String(err)}`);
-    return NextResponse.json({ error: "Ingest run failed", alerts, pickem }, { status: 500 });
+    return NextResponse.json({ error: "Ingest run failed", alerts, pickem, lines, futures }, { status: 500 });
   }
 }
 

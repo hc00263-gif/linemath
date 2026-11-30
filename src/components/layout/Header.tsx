@@ -39,15 +39,15 @@ export function Header() {
         </Link>
         <nav aria-label="Site" className="order-3 -mx-1.5 flex w-[calc(100%+12px)] items-center sm:order-none sm:mx-0 sm:w-auto sm:flex-wrap">
           <NavGroup label="Calculators" items={CALCULATORS} />
-          <NavGroup label="Sports" items={SPORTS_TOOLS} />
+          <NavGroup label="Odds" items={SPORTS_TOOLS} />
           <Link href="/guides" className={linkClass}>
             Guides
           </Link>
           <Link href="/pickem" className={linkClass}>
             Pick&apos;em
           </Link>
-          <Link href="/quiz" className={`${linkClass} max-[400px]:hidden`}>
-            Quiz
+          <Link href="/daily" className={`${linkClass} max-[400px]:hidden`}>
+            Daily
           </Link>
         </nav>
         <Link

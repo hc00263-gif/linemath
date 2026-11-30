@@ -5,6 +5,7 @@ import { isPickemConfigured, leaderboard, slate } from "@/lib/pickem/store";
 import { weekId, weekLabel } from "@/lib/pickem/rules";
 import { PickemClient } from "@/components/pickem/PickemClient";
 import { PageHead } from "@/components/layout/PageHead";
+import { LeaguesPanel } from "@/components/pickem/LeaguesPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,13 @@ export default async function PickemPage() {
       </PageHead>
 
       {configured ? <PickemClient games={games} /> : <p className="text-sm text-ink-dim">The pick&apos;em isn&apos;t available right now.</p>}
+
+      <section aria-labelledby="leagues-heading" className="flex flex-col gap-5">
+        <h2 id="leagues-heading" className="font-display text-[clamp(32px,3.6vw,52px)] leading-none font-extrabold tracking-tight uppercase">
+          Private leagues
+        </h2>
+        {configured ? <LeaguesPanel /> : <p className="text-[17px]">Leagues aren&apos;t available right now.</p>}
+      </section>
 
       <section aria-labelledby="leaderboard" className="flex flex-col gap-3">
         <h2 id="leaderboard" className="font-display text-[clamp(32px,3.6vw,52px)] leading-none font-extrabold tracking-tight uppercase">

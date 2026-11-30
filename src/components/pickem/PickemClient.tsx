@@ -70,6 +70,7 @@ export function PickemClient({ games }: { games: SlateGame[] }) {
     }
     setToken(res.data.token);
     setMe({ player: res.data.player, picks: [], points: 0 });
+    window.dispatchEvent(new Event("pickem:token"));
   }
 
   async function choose(game: SlateGame, team: string) {
@@ -90,7 +91,7 @@ export function PickemClient({ games }: { games: SlateGame[] }) {
   return (
     <div className="flex flex-col gap-5">
       {!me ? (
-        <form onSubmit={joinContest} className="flex flex-col gap-3 rounded-lg bg-surface p-4">
+        <form id="join" onSubmit={joinContest} className="flex scroll-mt-24 flex-col gap-3 rounded-lg bg-surface p-4">
           <label htmlFor="pickem-nickname" className="font-semibold">
             Choose a nickname to join
           </label>

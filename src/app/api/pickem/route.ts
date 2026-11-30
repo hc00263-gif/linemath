@@ -3,13 +3,14 @@ import { underRateLimit } from "@/lib/news/push";
 import { clientIp, readSmallJson, safeEqual } from "@/lib/security";
 import { banByNickname, isPickemConfigured, join, makePick, myPicks, recordResult, removePick } from "@/lib/pickem/store";
 import { weekId } from "@/lib/pickem/rules";
+import { createLeague, joinLeague, leaveLeague, myLeagues } from "@/lib/pickem/leagues";
 
 export const dynamic = "force-dynamic";
 
 const bad = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
 /** Per-IP hourly limits by action. */
-const LIMITS: Record<string, number> = { join: 10, pick: 200, unpick: 200, me: 300 };
+const LIMITS: Record<string, number> = { join: 10, pick: 200, unpick: 200, me: 300, "league-create": 10, "league-join": 30, "league-leave": 30 };
 
 /**
  * One endpoint for the pick'em, keyed by `action`. The player token travels in the JSON body, never
@@ -59,6 +60,19 @@ export async function POST(request: NextRequest) {
     const res = await removePick(body.token, body.gameKey);
     return res.ok ? NextResponse.json({ ok: true }) : bad(res.error, res.status);
   }
+  if (action === "league-create") {
+    const res = await createLeague(body.token, body.name);
+    return res.ok ? NextResponse.json({ league: res.value }) : bad(res.error, res.status);
+  }
+  if (action === "league-join") {
+    const res = await joinLeague(body.token, body.code);
+    return res.ok ? NextResponse.json({ league: res.value }) : bad(res.error, res.status);
+  }
+  if (action === "league-leave") {
+    const res = await leaveLeague(body.token, body.code);
+    return res.ok ? NextResponse.json({ ok: true }) : bad(res.error, res.status);
+  }
   const mine = await myPicks(body.token, weekId(new Date()));
-  return mine ? NextResponse.json(mine) : bad("Unknown player", 401);
+  if (!mine) return bad("Unknown player", 401);
+  return NextResponse.json({ ...mine, leagues: await myLeagues(mine.player) });
 }

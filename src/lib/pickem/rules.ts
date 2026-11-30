@@ -60,6 +60,20 @@ function fold(s: string): string {
     .replace(/[^a-z]/g, "");
 }
 
+/** Blocked words short enough to appear inside ordinary words ("spicy", "Dickson"): matched as whole words only. */
+const WHOLE_WORD_ONLY = new Set(["spic", "cock", "dick", "rape", "fag", "dyke", "kike", "twat", "wank", "nazi", "kkk", "porn"]);
+
+/** True when free text (a league name) contains a link, a blocked word, or impersonates the site. */
+export function isBlockedText(text: string): boolean {
+  if (/(https?|www\.|\.com|\.net|\.io)/i.test(text)) return true;
+  const words = text.split(/[\s'&.\-?]+/).map(fold).filter(Boolean);
+  const joined = words.join("");
+  for (const w of BLOCKED) {
+    if (WHOLE_WORD_ONLY.has(w) ? words.some((x) => x === w || x === `${w}s`) : joined.includes(w)) return true;
+  }
+  return ["linemath", "official", "admin", "moderator"].some((w) => joined.includes(w));
+}
+
 export type NicknameCheck = { ok: true; nickname: string; key: string } | { ok: false; error: string };
 
 /** Validates a public nickname. `key` is the case-folded form used for uniqueness. */

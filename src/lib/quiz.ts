@@ -116,12 +116,17 @@ const GENERATORS: Gen[] = [
 
 export const QUIZ_LENGTH = 10;
 
-/** A 10-question quiz: a random mix of generated and concept questions, reproducible from `seed`. */
-export function buildQuiz(seed: number): QuizQuestion[] {
+/** `count` questions from different generators, reproducible from `seed`. */
+export function buildQuestions(seed: number, count: number): QuizQuestion[] {
   const r = rng(seed);
   return shuffle(r, GENERATORS)
-    .slice(0, QUIZ_LENGTH)
+    .slice(0, count)
     .map((g) => g(r));
+}
+
+/** A 10-question quiz: a random mix of generated and concept questions, reproducible from `seed`. */
+export function buildQuiz(seed: number): QuizQuestion[] {
+  return buildQuestions(seed, QUIZ_LENGTH);
 }
 
 export function quizRating(score: number): string {

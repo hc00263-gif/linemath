@@ -44,6 +44,8 @@ const K = {
   games: (week: string) => `pk:w:${week}:games`,
   gamePicks: (gameKey: string) => `pk:g:${gameKey}`,
   graded: "pk:graded",
+  /** Every graded point a player has ever scored, for league standings. */
+  total: "pk:total",
   results: (league: string) => `results:v1:${league}`,
 };
 
@@ -269,6 +271,7 @@ export async function gradePickem(now: Date = new Date()): Promise<{ graded: num
         if (stored) await r.hset(K.picks(p.week, playerId), { [gameKey]: JSON.stringify({ ...parse<Pick>(stored), result }) });
         if (result === "win") {
           await r.zincrby(K.board(p.week), pickPoints(p.decimal), playerId);
+          await r.zincrby(K.total, pickPoints(p.decimal), playerId);
           await r.hincrby(K.record(p.week, playerId), "w", 1);
         } else if (result === "loss") {
           await r.hincrby(K.record(p.week, playerId), "l", 1);

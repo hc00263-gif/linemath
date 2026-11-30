@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 import { HUB_LEAGUES } from "@/lib/hub/leagues";
 import { getAllHubBoards, isHubConfigured } from "@/lib/hub/store";
 import { gamePath, listTeams, teamPath, upcomingGames } from "@/lib/hub/games";
+import { FUTURES_MARKETS } from "@/lib/futures/espn";
 
 /** Game and team URLs come and go with the board, so the sitemap is regenerated hourly. */
 export const revalidate = 3600;
@@ -13,7 +14,7 @@ export const revalidate = 3600;
 type Entry = MetadataRoute.Sitemap[number];
 
 /** Sports pages backed by demo data are deliberately noindex and therefore left out (/calendar, /matches). */
-const SPORTS_INDEXABLE = ["/pickem", "/players", "/news", "/best-odds", "/best-odds/arbs", "/best-odds/outliers"];
+const SPORTS_INDEXABLE = ["/futures", "/daily", "/pickem", "/players", "/news", "/best-odds", "/best-odds/arbs", "/best-odds/outliers"];
 const INFO_PAGES = ["/quiz", "/about", "/guides", "/odds", "/embed", "/responsible-gambling", "/advertising-disclosure", "/terms", "/privacy"];
 
 /**
@@ -34,10 +35,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...GUIDES.map((g) => entry(`/guides/${g.slug}`, { priority: 0.7 })),
     ...ALL_ODDS.map((o) => entry(`/odds/${oddsToSlug(o)}`, { priority: 0.5 })),
     ...SPORTS_INDEXABLE.map((p) =>
-      p === "/news" || p.startsWith("/best-odds")
+      p === "/news" || p.startsWith("/best-odds") || p === "/futures"
         ? entry(p, { lastModified: new Date(), priority: 0.8 })
         : entry(p, { priority: 0.5 }),
     ),
+    ...FUTURES_MARKETS.map((m) => entry(`/futures/${m.slug}`, { lastModified: new Date(), priority: 0.7 })),
     ...HUB_LEAGUES.map((l) => entry(`/best-odds/${l.slug}`, { lastModified: new Date(), priority: 0.7 })),
     ...gameEntries,
     ...teamEntries,

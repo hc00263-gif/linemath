@@ -8,6 +8,8 @@ import { findGame, findTeam, mainLine, upcomingGames } from "@/lib/hub/games";
 import { formatEt, formatPrice } from "@/lib/hub/format";
 import { renderOgCard, type OgCard } from "@/lib/og";
 import { isResultCardTool, resultCard } from "@/lib/shareCards";
+import { dailyRating, parseShareCode, DAILY_LENGTH } from "@/lib/daily";
+import { FUTURES_MARKETS, getFuturesMarket, loadFuturesBoard } from "@/lib/futures/espn";
 
 const HOME: OgCard = {
   kicker: "Free betting tools",
@@ -27,6 +29,45 @@ async function cardFor(path: string[]): Promise<{ card: OgCard; maxAge: number }
 
   if (first === "quiz") {
     return { card: { kicker: "Odds IQ quiz", title: "How sharp is your betting math?", subtitle: "Ten quick questions on odds, parlays, vig and break-even rates." }, maxAge: DAY };
+  }
+
+  if (first === "daily") {
+    const shared = second ? parseShareCode(second) : null;
+    if (shared) {
+      const score = shared.marks.filter(Boolean).length;
+      return {
+        card: {
+          kicker: `The Daily Line #${shared.n}`,
+          title: dailyRating(score),
+          stat: `${score}/${DAILY_LENGTH}`,
+          statLabel: "odds questions right",
+          subtitle: "Five new betting-math questions every day. Can you beat it?",
+        },
+        maxAge: DAY * 30,
+      };
+    }
+    return { card: { kicker: "The Daily Line", title: "Five odds questions a day", subtitle: "Same puzzle for everyone. Keep your streak alive." }, maxAge: DAY };
+  }
+
+  if (first === "futures") {
+    const market = second ? getFuturesMarket(second) : undefined;
+    if (!market) {
+      return { card: { kicker: "Championship odds", title: "Who wins it all?", subtitle: FUTURES_MARKETS.map((m) => m.label).join(", ") }, maxAge: DAY };
+    }
+    const board = await loadFuturesBoard(market);
+    const fav = board?.rows[0];
+    return {
+      card: fav
+        ? {
+            kicker: `${market.label} odds`,
+            title: `${fav.team} lead the field`,
+            stat: `${(fav.fair * 100).toFixed(1)}%`,
+            statLabel: "fair chance to win",
+            subtitle: `${fav.american > 0 ? "+" : ""}${fav.american} at ${board!.book}. Every team's price and fair chance on LineMath.`,
+          }
+        : { kicker: `${market.label} odds`, title: `${market.label} odds`, subtitle: "Every team's price and fair chance to win." },
+      maxAge: 3600,
+    };
   }
 
   const calc = CALCULATORS.find((c) => c.slug === first);

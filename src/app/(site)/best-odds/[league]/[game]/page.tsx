@@ -11,6 +11,8 @@ import { GameOdds, type GameMarket } from "@/components/odds/GameOdds";
 import { Freshness, PriceDisclaimer } from "@/components/odds/Freshness";
 import { BreadcrumbSchema, SportsEventSchema } from "@/components/layout/Schema";
 import type { MarketKey } from "@/lib/hub/types";
+import { getLineHistory } from "@/lib/hub/history";
+import { LineMovement } from "@/components/odds/LineMovement";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -43,8 +45,8 @@ export async function generateMetadata({ params }: { params: Promise<{ league: s
   const { info, game } = data;
   const day = formatEt(game.start).replace(/,? \d{1,2}:\d{2} [AP]M ET$/, "");
   return pageMetadata({
-    title: `${game.away} vs ${game.home} Odds (${day}) — Best ${info.label} Lines`,
-    description: `${game.away} vs ${game.home} odds compared across sportsbooks: best moneyline, spread and total prices, fair no-vig odds, and the edge on every side.`,
+    title: `${game.away} vs ${game.home} Odds & Line Movement (${day})`,
+    description: `${game.away} vs ${game.home} odds compared across sportsbooks: best moneyline, spread and total prices, fair no-vig odds, and how the line has moved.`,
     path: gamePath(info.slug, game),
   });
 }
@@ -104,6 +106,13 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
       <Freshness updated={board.updated} />
       <GameOdds markets={markets} game={{ league: info.slug, slug: gameSlug(game), path, matchup: `${game.away} vs ${game.home}` }} />
 
+      <section aria-labelledby="movement-heading" className="flex flex-col gap-5">
+        <h2 id="movement-heading" className="font-display text-[clamp(32px,3.6vw,52px)] leading-none font-extrabold tracking-tight uppercase">
+          Line movement
+        </h2>
+        <LineMovement history={await getLineHistory(info.slug, gameSlug(game))} home={game.home} away={game.away} />
+      </section>
+
       <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 text-sm">
         <h2 className="font-semibold">Work the numbers</h2>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -151,7 +160,7 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
           <ul className="grid gap-2 sm:grid-cols-2">
             {others.map((g) => (
               <li key={g.id}>
-                <Link href={gamePath(info.slug, g)} className="block rounded-lg border border-line px-3 py-2 text-sm hover:bg-fill">
+                <Link href={gamePath(info.slug, g)} className="block rounded-lg bg-surface px-3 py-2 text-[15px] hover:bg-field">
                   {g.away} vs {g.home}
                   <span className="block tabular-nums text-[13px] text-ink-dim">{formatEt(g.start)}</span>
                 </Link>

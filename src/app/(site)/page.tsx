@@ -47,6 +47,8 @@ const READOUTS: Record<string, { input: string; output: string }> = {
   "bet-tracker": { input: "Bets saved on your device", output: "ROI and CLV" },
   "best-odds": { input: "NFL, NBA, NHL, NCAAF, UFC", output: "best price" },
   pickem: { input: "+200 underdog wins", output: "20 points" },
+  futures: { input: "Super Bowl, NBA, Stanley Cup", output: "fair chance" },
+  daily: { input: "Five questions a day", output: "keep the streak" },
   calendar: { input: "NBA, NFL, NHL, MLB", output: "+ tennis majors" },
   matches: { input: "Any team", output: "next and last games" },
   players: { input: "NFL, Mahomes", output: "QB, Kansas City" },
@@ -63,7 +65,9 @@ const GROUPS: { title: string; slugs: string[] }[] = [
     slugs: ["no-vig-calculator", "vig-calculator", "ev-calculator", "kelly-calculator", "clv-calculator", "arbitrage-calculator", "hedge-calculator", "bonus-bet-calculator", "profit-boost-calculator"],
   },
   { title: "Fantasy and tracking", slugs: ["fantasy-points-calculator", "draft-pick-calculator", "bet-tracker"] },
-  { title: "Games, odds and scores", slugs: ["best-odds", "pickem", "calendar", "matches", "players", "news"] },
+  { title: "Odds boards", slugs: ["best-odds", "futures", "news"] },
+  { title: "Play for free", slugs: ["daily", "pickem"] },
+  { title: "Scores and players", slugs: ["calendar", "matches", "players"] },
 ];
 
 const GUIDE_ROWS: { slug: string; photo: Photo; size: string; position?: string }[] = [

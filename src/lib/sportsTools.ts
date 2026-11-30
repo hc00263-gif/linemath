@@ -14,10 +14,22 @@ export const SPORTS_TOOLS: SportsToolMeta[] = [
     description: "Compare NFL, NBA, NHL, college football, UFC and soccer odds across sportsbooks: the best price on every side, plus an arbitrage finder and outlier lines.",
   },
   {
+    slug: "futures",
+    title: "Championship Odds — Super Bowl, NBA, Stanley Cup & World Series",
+    shortTitle: "Championship Odds",
+    description: "Futures odds for every title race, with each team's fair chance once the sportsbook's margin is removed and how it moved this week.",
+  },
+  {
+    slug: "daily",
+    title: "The Daily Line — A Daily Betting Math Puzzle",
+    shortTitle: "The Daily Line",
+    description: "Five odds questions a day, the same for everyone. Keep your streak and share your score.",
+  },
+  {
     slug: "pickem",
     title: "Free Pick'em Contest — Pick Winners, Beat the Odds",
     shortTitle: "Pick'em Contest",
-    description: "A free weekly contest: pick winners with just a nickname. Underdogs score more, exactly like the real line.",
+    description: "A free weekly contest: pick winners with just a nickname and start a private league with friends. Underdogs score more, exactly like the real line.",
   },
   {
     slug: "calendar",
