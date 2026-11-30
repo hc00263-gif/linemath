@@ -72,7 +72,7 @@ export function FantasyPointsCalculator() {
             type="button"
             onClick={() => setPreset(option.value)}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              preset === option.value ? "bg-surface-raised text-ink shadow-sm" : "text-ink-dim hover:text-ink"
+              preset === option.value ? "bg-surface-raised text-ink" : "text-ink-dim hover:text-ink"
             }`}
           >
             {option.label}

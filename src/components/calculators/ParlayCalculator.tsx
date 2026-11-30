@@ -100,7 +100,7 @@ export function ParlayCalculator() {
                 placeholder={leg.push ? "Pushed — no action" : undefined}
               />
             </div>
-            <label className="mb-2.5 flex items-center gap-1.5 text-xs text-ink-dim">
+            <label className="mb-2.5 flex items-center gap-1.5 text-[13px] text-ink-dim">
               <input
                 type="checkbox"
                 checked={leg.push}
@@ -114,7 +114,7 @@ export function ParlayCalculator() {
               onClick={() => removeLeg(leg.id)}
               disabled={legs.length <= MIN_LEGS}
               aria-label={`Remove leg ${index + 1}`}
-              className="mb-2.5 text-xs text-ink-dim hover:text-negative disabled:opacity-30 disabled:hover:text-ink-dim"
+              className="mb-2.5 text-[13px] text-ink-dim hover:text-negative disabled:opacity-30 disabled:hover:text-ink-dim"
             >
               Remove
             </button>
@@ -126,7 +126,7 @@ export function ParlayCalculator() {
         type="button"
         onClick={addLeg}
         disabled={legs.length >= MAX_LEGS}
-        className="self-start rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent/50 disabled:opacity-40"
+        className="press min-h-10 self-start rounded-full bg-field px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-accent hover:text-accent-ink disabled:opacity-40"
       >
         + Add leg ({legs.length}/{MAX_LEGS})
       </button>

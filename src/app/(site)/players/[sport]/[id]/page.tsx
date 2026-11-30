@@ -38,19 +38,19 @@ export default async function PlayerDetailPage({ params }: { params: Promise<Par
   if (!player) notFound();
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <DemoDataBanner show={usingMockPlayers(sport)} />
       <div className="flex flex-col gap-2">
-        <span className="font-mono text-xs font-medium uppercase tracking-wide text-ink-dim">
+        <span className="text-[14px] text-ink-dim">
           {SPORT_LABELS[sport]}
           {player.position ? ` · ${player.position}` : ""}
         </span>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">{player.name}</h1>
+        <h1 className="max-w-[18ch] font-display text-[clamp(44px,6.2vw,100px)] leading-[0.88] font-extrabold tracking-[-0.02em] uppercase">{player.name}</h1>
         {player.team && <p className="text-ink-dim">{player.team.name}</p>}
       </div>
 
       {player.stats && player.stats.length > 0 && (
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-lg bg-surface p-5">
           <dl className="flex flex-col gap-2">
             {player.stats.map((stat) => (
               <div key={stat.label} className="flex items-baseline justify-between gap-4">

@@ -40,20 +40,20 @@ export default async function MatchDetailPage({ params }: { params: Promise<Para
   const hasScore = game.homeScore !== null && game.awayScore !== null;
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <DemoDataBanner show={usingMockGames()} />
       <div className="flex flex-col gap-2">
-        <span className="font-mono text-xs font-medium uppercase tracking-wide text-ink-dim">
+        <span className="text-[14px] text-ink-dim">
           {game.league}
         </span>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+        <h1 className="max-w-[18ch] font-display text-[clamp(44px,6.2vw,100px)] leading-[0.88] font-extrabold tracking-[-0.02em] uppercase">
           {game.awayTeam.name} @ {game.homeTeam.name}
         </h1>
         <p className="text-ink-dim">{formatGameTime(game.startTime)}</p>
       </div>
 
       {hasScore && (
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-lg bg-surface p-5">
           <div className="flex items-center justify-between text-lg font-semibold tabular-nums">
             <span>{game.awayTeam.name}</span>
             <span>{game.awayScore}</span>

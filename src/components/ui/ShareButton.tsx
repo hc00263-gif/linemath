@@ -51,7 +51,7 @@ export function ShareButton({ params }: { params: Record<string, string> }) {
     <button
       type="button"
       onClick={share}
-      className="self-start rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent/50"
+      className="press min-h-10 self-start rounded-full bg-field px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-accent hover:text-accent-ink"
       aria-live="polite"
     >
       {state === "copied"

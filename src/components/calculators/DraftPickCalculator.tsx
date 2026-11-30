@@ -48,13 +48,13 @@ export function DraftPickCalculator() {
       {error && <p className="text-sm text-negative">{error}</p>}
 
       {picks && (
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-lg bg-field p-5">
           <div className="text-sm font-medium text-ink-dim">Your picks</div>
           <div className="mt-3 flex flex-wrap gap-2">
             {picks.map((pick) => (
               <span
                 key={pick.overallPick}
-                className="rounded-full bg-fill px-3 py-1 font-mono text-sm font-semibold tabular-nums"
+                className="rounded-full bg-fill px-3 py-1 tabular-nums text-sm font-semibold"
               >
                 Rd {pick.round}, Pick {pick.overallPick}
               </span>

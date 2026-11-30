@@ -88,7 +88,7 @@ export function PushSubscribeButton() {
 
   if (status === "denied") {
     return (
-      <p className="text-xs text-ink-dim">
+      <p className="text-[13px] text-ink-dim">
         Notifications are blocked in your browser settings — enable them for this site to get breaking-news alerts.
       </p>
     );
@@ -99,7 +99,7 @@ export function PushSubscribeButton() {
       type="button"
       onClick={status === "on" ? unsubscribe : subscribe}
       disabled={status === "loading"}
-      className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition disabled:opacity-50 aria-pressed:bg-ink aria-pressed:text-surface"
+      className="rounded-full border border-line px-4 py-1.5 text-[13px] font-semibold uppercase tracking-wide transition disabled:opacity-50 aria-pressed:bg-ink aria-pressed:text-surface"
       aria-pressed={status === "on"}
     >
       {status === "loading" ? "…" : status === "on" ? "Alerts on ✓" : "Get breaking news alerts"}

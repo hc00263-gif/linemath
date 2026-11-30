@@ -48,7 +48,7 @@ export default async function TeamPage({ params }: { params: Promise<{ league: s
   const path = `/teams/${info.slug}/${team.slug}`;
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <BreadcrumbSchema
         items={[
           { name: "Home", url: SITE_URL },
@@ -60,8 +60,8 @@ export default async function TeamPage({ params }: { params: Promise<{ league: s
         <Link href={`/best-odds/${info.slug}`} className="text-sm text-ink-dim hover:text-ink">
           ← {info.label} odds
         </Link>
-        <h1 className="font-display text-3xl leading-tight font-bold tracking-tight uppercase sm:text-4xl">{team.name} odds</h1>
-        <p className="max-w-[65ch] text-sm text-ink-dim">
+        <h1 className="max-w-[18ch] font-display text-[clamp(44px,6.2vw,100px)] leading-[0.88] font-extrabold tracking-[-0.02em] uppercase">{team.name} odds</h1>
+        <p className="max-w-[60ch] text-[17px] leading-relaxed">
           The best price on {team.name} for every upcoming game on the board, across every sportsbook we track. Tap a game for the
           spread, total, fair no-vig odds and every book&apos;s price.
         </p>
@@ -76,25 +76,25 @@ export default async function TeamPage({ params }: { params: Promise<{ league: s
           const opponent = g.home === team.name ? g.away : g.home;
           return (
             <li key={g.id}>
-              <Link href={gamePath(info.slug, g)} className="block rounded-xl border border-line bg-surface p-4 transition-colors hover:bg-fill">
+              <Link href={gamePath(info.slug, g)} className="block rounded-lg bg-surface p-4 transition-colors hover:bg-fill">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold">
                     {g.home === team.name ? "vs" : "at"} {opponent}
                   </span>
-                  <span className="font-mono text-xs text-ink-dim">{formatEt(g.start)}</span>
+                  <span className="tabular-nums text-[13px] text-ink-dim">{formatEt(g.start)}</span>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-mono text-sm">
+                <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 tabular-nums text-sm">
                   {ml && (
                     <span>
                       ML <span className="font-semibold text-accent">{formatPrice(ml.best.decimal, "american")}</span>{" "}
-                      <span className="font-sans text-xs text-ink-dim">{bookLabel(ml.best.book)}</span>
+                      <span className="font-sans text-[13px] text-ink-dim">{bookLabel(ml.best.book)}</span>
                     </span>
                   )}
                   {spread && spread.point != null && (
                     <span>
                       {spread.point > 0 ? `+${spread.point}` : spread.point}{" "}
                       <span className="font-semibold text-accent">{formatPrice(spread.best.decimal, "american")}</span>{" "}
-                      <span className="font-sans text-xs text-ink-dim">{bookLabel(spread.best.book)}</span>
+                      <span className="font-sans text-[13px] text-ink-dim">{bookLabel(spread.best.book)}</span>
                     </span>
                   )}
                 </div>

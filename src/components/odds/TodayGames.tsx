@@ -38,27 +38,27 @@ export function TodayGames({ leagues, updatedLabel }: { leagues: TodayLeague[]; 
         <OddsFormatToggle value={format} onChange={setFormat} />
       </div>
 
-      <p className="font-mono text-xs text-ink-dim">
+      <p className="tabular-nums text-[13px] text-ink-dim">
         {league.isToday ? "Today's games" : `No more games today. Next up: ${league.dayLabel}`} &middot; best price at any book &middot; {updatedLabel}
       </p>
 
       <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {league.games.map((g) => (
-          <li key={g.id} className="rounded-xl border border-line bg-surface p-4">
+          <li key={g.id} className="rounded-lg bg-surface p-4">
             <div className="mb-2.5 flex items-baseline justify-between gap-3">
               <h3 className="text-sm font-semibold tracking-tight">
                 <Link href={gamePath(league.slug, g)} className="hover:text-accent hover:underline">
                   {g.away} <span className="font-normal text-ink-dim">at</span> {g.home}
                 </Link>
               </h3>
-              <span className="shrink-0 font-mono text-xs text-ink-dim">{formatEt(g.start)}</span>
+              <span className="shrink-0 tabular-nums text-[13px] text-ink-dim">{formatEt(g.start)}</span>
             </div>
-            <ul className="divide-y divide-line">
+            <ul className="[&>*:nth-child(even)]:bg-ground">
               {g.sides.map((s) => (
                 <li key={s.label} className="flex items-center justify-between gap-3 py-1.5 text-sm">
                   <span className="truncate">{s.label}</span>
                   <span className="flex shrink-0 items-center gap-2">
-                    <span className="text-xs text-ink-dim">{bookLabel(s.book)}</span>
+                    <span className="text-[13px] text-ink-dim">{bookLabel(s.book)}</span>
                     <SlipPriceButton leg={{ key: `${gamePath(league.slug, g)}#h2h`, label: `${s.label} moneyline`, matchup: `${g.away} vs ${g.home}`, gamePath: gamePath(league.slug, g), decimal: s.decimal, book: s.book }}>
                       {formatPrice(s.decimal, format)}
                     </SlipPriceButton>

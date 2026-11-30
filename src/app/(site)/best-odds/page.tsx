@@ -19,9 +19,9 @@ export default async function BestOddsPage() {
   const available = index ? HUB_LEAGUES.filter((l) => index.leagues[l.slug]) : [];
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">Best Odds Today</h1>
+        <h1 className="max-w-[18ch] font-display text-[clamp(44px,6.2vw,100px)] leading-[0.88] font-extrabold tracking-[-0.02em] uppercase">Best Odds Today</h1>
         <p className="text-sm text-ink-dim">
           The best available price on every side of every game, with all books side by side. Switch between American, decimal and
           fractional odds, and between moneyline, spread and total.
@@ -42,7 +42,7 @@ export default async function BestOddsPage() {
               <li key={l.slug}>
                 <Link
                   href={`/best-odds/${l.slug}`}
-                  className="flex flex-col gap-1 rounded-xl border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/50"
+                  className="flex flex-col gap-1 rounded-lg bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/50"
                 >
                   <span className="text-base font-semibold tracking-tight">{l.label} odds</span>
                   <span className="text-[13px] text-ink-dim">
@@ -56,13 +56,13 @@ export default async function BestOddsPage() {
       )}
 
       <div className="grid gap-3.5 sm:grid-cols-2">
-        <Link href="/best-odds/arbs" className="rounded-xl border border-line bg-surface p-5 transition-all hover:border-accent/50">
+        <Link href="/best-odds/arbs" className="rounded-lg bg-surface p-5 transition-all hover:border-accent/50">
           <h2 className="text-base font-semibold tracking-tight">Arbitrage finder</h2>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-dim">
             Games where the best prices at different books add up to a guaranteed profit, as of the last update.
           </p>
         </Link>
-        <Link href="/best-odds/outliers" className="rounded-xl border border-line bg-surface p-5 transition-all hover:border-accent/50">
+        <Link href="/best-odds/outliers" className="rounded-lg bg-surface p-5 transition-all hover:border-accent/50">
           <h2 className="text-base font-semibold tracking-tight">Outlier lines</h2>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-dim">
             Prices far better than the rest of the market, which are often stale lines or early moves.

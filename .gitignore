@@ -45,3 +45,7 @@ next-env.d.ts
 
 # local Claude preview config
 .claude/
+
+# design tooling output
+.taste-skill/
+assets/

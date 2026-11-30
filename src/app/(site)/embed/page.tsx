@@ -32,7 +32,7 @@ export default function EmbedDocsPage() {
         {EMBED_TOOLS.map((tool) => (
           <div key={tool.slug}>
             <h3 className="mb-1.5 font-medium text-ink">{tool.title}</h3>
-            <pre className="overflow-x-auto rounded-lg border border-line bg-surface px-4 py-3 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap text-ink">{snippet(tool.slug, tool.title, tool.height)}</pre>
+            <pre className="overflow-x-auto rounded-lg border border-line bg-surface px-4 py-3 tabular-nums text-[12.5px] leading-relaxed whitespace-pre-wrap text-ink">{snippet(tool.slug, tool.title, tool.height)}</pre>
           </div>
         ))}
       </div>

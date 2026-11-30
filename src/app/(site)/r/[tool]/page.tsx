@@ -53,7 +53,7 @@ export default async function SharedResult(props: Props) {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-16 text-center">
       <RedirectToCalculator href={href} />
-      <p className="font-mono text-xs tracking-wide text-ink-dim uppercase">Shared result</p>
+      <p className="text-[14px] text-ink-dim">Shared result</p>
       {data.card && (
         <p className="font-display text-4xl font-bold uppercase">
           {data.card.title}: <span className="text-accent">{data.card.stat}</span>

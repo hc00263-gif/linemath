@@ -27,28 +27,24 @@ const TONE_CLASS: Record<ResultTone, string> = {
  */
 export function ResultCard({ primary, rows, note }: ResultCardProps) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-5">
-      <div className="text-sm font-medium text-ink-dim">{primary.label}</div>
-      <div
-        className={`mt-1 font-mono text-4xl font-semibold tracking-tight tabular-nums ${TONE_CLASS[primary.tone ?? "neutral"]}`}
-      >
+    <div className="rounded-lg bg-field p-5" aria-live="polite">
+      <div className="text-[15px] font-medium text-ink-dim">{primary.label}</div>
+      <div className={`mt-1 font-display text-5xl leading-none font-bold tracking-tight tabular-nums ${TONE_CLASS[primary.tone ?? "neutral"]}`}>
         {primary.value}
       </div>
       {rows && rows.length > 0 && (
-        <dl className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
+        <dl className="mt-5 flex flex-col gap-2">
           {rows.map((row) => (
             <div key={row.label} className="flex items-baseline justify-between gap-4">
-              <dt className="text-sm text-ink-dim">{row.label}</dt>
-              <dd
-                className={`font-mono tabular-nums ${row.emphasis ? "text-base font-semibold" : "text-sm"} ${TONE_CLASS[row.tone ?? "neutral"]}`}
-              >
+              <dt className="text-[15px] text-ink-dim">{row.label}</dt>
+              <dd className={`tabular-nums ${row.emphasis ? "text-[17px] font-semibold" : "text-[15px] font-medium"} ${TONE_CLASS[row.tone ?? "neutral"]}`}>
                 {row.value}
               </dd>
             </div>
           ))}
         </dl>
       )}
-      {note && <p className="mt-4 text-xs text-ink-dim">{note}</p>}
+      {note && <p className="mt-4 text-[14px] leading-relaxed text-ink-dim">{note}</p>}
     </div>
   );
 }

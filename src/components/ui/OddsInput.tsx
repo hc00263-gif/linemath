@@ -54,13 +54,13 @@ export function OddsInput({ label, format, value, onChange, placeholder, id }: O
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder ?? FORMAT_PLACEHOLDER[format]}
         aria-invalid={error ? "true" : undefined}
-        className={`rounded-lg border bg-surface px-3 py-2 font-mono text-base tabular-nums text-ink outline-none transition-colors focus:ring-2 ${
+        className={`rounded-lg border bg-surface px-3 py-2 tabular-nums text-base text-ink outline-none transition-colors focus:ring-2 ${
           error
             ? "border-negative focus:ring-negative/25"
             : "border-line focus:border-accent focus:ring-accent/20"
         }`}
       />
-      <div className="min-h-[1.1rem] font-mono text-xs text-ink-dim">
+      <div className="min-h-[1.1rem] tabular-nums text-[13px] text-ink-dim">
         {error ? (
           <span className="text-negative">{error}</span>
         ) : (

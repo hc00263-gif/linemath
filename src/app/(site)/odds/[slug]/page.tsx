@@ -82,26 +82,26 @@ export default async function OddsPage({ params }: { params: Promise<Params> }) 
           ["Fractional", formatFractional(f.odds.fractional)],
           ["Implied win %", formatImplied(f.odds.implied)],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-line bg-surface p-4">
-            <div className="text-xs text-ink-dim">{k}</div>
-            <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">{v}</div>
+          <div key={k} className="rounded-lg bg-surface p-4">
+            <div className="text-[13px] text-ink-dim">{k}</div>
+            <div className="mt-1 tabular-nums text-xl font-semibold text-ink">{v}</div>
           </div>
         ))}
       </div>
 
       <H2>{f.label} payout table</H2>
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+      <div className="overflow-x-auto rounded-lg bg-surface">
         <table className="w-full text-left text-sm">
-          <thead className="text-xs text-ink-dim">
+          <thead className="text-[13px] text-ink-dim">
             <tr>
               <th className="px-4 py-2 font-medium">Stake</th>
               <th className="px-2 py-2 text-right font-medium">Profit if it wins</th>
               <th className="px-4 py-2 text-right font-medium">Total payout</th>
             </tr>
           </thead>
-          <tbody className="font-mono tabular-nums text-ink">
+          <tbody className="tabular-nums text-ink">
             {f.rows.map((r) => (
-              <tr key={r.stake} className="border-t border-line">
+              <tr key={r.stake} className="">
                 <td className="px-4 py-2">{formatCurrency(r.stake)}</td>
                 <td className="px-2 py-2 text-right text-positive">{formatCurrency(r.profit)}</td>
                 <td className="px-4 py-2 text-right">{formatCurrency(r.payout)}</td>

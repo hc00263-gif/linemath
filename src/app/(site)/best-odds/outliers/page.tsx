@@ -26,9 +26,9 @@ export default async function OutliersPage() {
   const updated = boards.map((b) => b.updated).sort().at(-1);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <div className="flex flex-col gap-2">
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">Outlier Lines</h1>
+        <h1 className="max-w-[18ch] font-display text-[clamp(44px,6.2vw,100px)] leading-[0.88] font-extrabold tracking-[-0.02em] uppercase">Outlier Lines</h1>
         <p className="text-sm text-ink-dim">
           Prices at least 6% better than the median of the other books on the same bet. Where Pinnacle, a sharp book, also prices the
           market, the card shows the gap to its no-vig line, and prices that beat it are listed first. A big gap can mean a soft book, an
@@ -43,21 +43,21 @@ export default async function OutliersPage() {
         boards.length === 0 ? (
           <NoData configured={isHubConfigured()} />
         ) : (
-          <p className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-dim">
+          <p className="rounded-lg bg-surface p-4 text-sm text-ink-dim">
             No outliers in the latest prices. The books are in close agreement right now.
           </p>
         )
       ) : (
         <ul className="flex flex-col gap-3.5">
           {outliers.slice(0, 40).map((o) => (
-            <li key={`${o.league}-${o.gameId}-${o.market}-${o.selection}-${o.point}`} className="rounded-xl border border-line bg-surface p-4">
+            <li key={`${o.league}-${o.gameId}-${o.market}-${o.selection}-${o.point}`} className="rounded-lg bg-surface p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="text-base font-semibold tracking-tight">
                   {o.away} <span className="font-normal text-ink-dim">at</span> {o.home}
                 </h2>
-                <span className="font-mono text-sm font-semibold text-positive">+{o.edgePercent.toFixed(1)}% vs market</span>
+                <span className="tabular-nums text-sm font-semibold text-positive">+{o.edgePercent.toFixed(1)}% vs market</span>
               </div>
-              <p className="mt-0.5 font-mono text-xs text-ink-dim">
+              <p className="mt-0.5 tabular-nums text-[13px] text-ink-dim">
                 {getHubLeague(o.league)?.label ?? o.league.toUpperCase()} · {MARKET_LABEL[o.market] ?? o.market} · {formatEt(o.start)}
               </p>
               <div className="mt-3 flex items-center justify-between gap-3 text-sm">
@@ -65,13 +65,13 @@ export default async function OutliersPage() {
                   {o.selection} {o.market === "h2h" ? "" : formatLine(o.point, o.market === "spreads")}
                 </span>
                 <span className="flex items-center gap-2.5">
-                  <span className="text-xs text-ink-dim">{bookLabel(o.best.book)}</span>
-                  <span className="min-w-16 rounded-md bg-fill px-2 py-1 text-center font-mono font-semibold text-accent">
+                  <span className="text-[13px] text-ink-dim">{bookLabel(o.best.book)}</span>
+                  <span className="min-w-16 rounded-md bg-fill px-2 py-1 text-center tabular-nums font-semibold text-accent">
                     {formatPrice(o.best.decimal, "american")}
                   </span>
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-ink-dim">
+              <p className="mt-1.5 text-[13px] text-ink-dim">
                 Market median {formatPrice(o.marketMedian, "american")} across {o.bookCount} books.
                 {o.fairDecimal != null && o.evPercent != null ? (
                   <>

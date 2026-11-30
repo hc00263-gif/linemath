@@ -21,18 +21,18 @@ function NewsRow({ item }: { item: NewsItem }) {
       href={item.link}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent/50"
+      className="flex flex-col gap-1.5 rounded-lg bg-surface p-4 transition-colors hover:border-accent/50"
     >
       <div className="flex items-center gap-2">
-        <span className="font-mono text-xs font-medium tracking-wide text-ink-dim uppercase">
+        <span className="text-[14px] text-ink-dim">
           {NEWS_SPORT_LABELS[item.sport]} · {item.source}
         </span>
         {item.isMajor && (
-          <span className="rounded-full bg-positive-soft px-2 py-0.5 font-mono text-[10.5px] font-semibold tracking-wide text-positive">
+          <span className="rounded-full bg-positive-soft px-2 py-0.5 tabular-nums text-[13px] font-semibold tracking-wide text-positive">
             MAJOR
           </span>
         )}
-        <span className="ml-auto shrink-0 text-xs text-ink-dim">{timeAgo(item.publishedAt)}</span>
+        <span className="ml-auto shrink-0 text-[13px] text-ink-dim">{timeAgo(item.publishedAt)}</span>
       </div>
       <span className="font-medium">{item.title}</span>
       {item.summary && <span className="text-sm text-ink-dim">{item.summary}</span>}

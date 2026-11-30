@@ -63,7 +63,7 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
     .slice(0, 6);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <SportsEventSchema
         name={`${game.away} vs ${game.home}`}
         startDate={parseHubTime(game.start).toISOString()}
@@ -91,10 +91,10 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
             {info.label}
           </Link>
         </nav>
-        <h1 className="font-display text-3xl leading-tight font-bold tracking-tight uppercase sm:text-4xl">
+        <h1 className="font-display text-[clamp(30px,4.4vw,72px)] leading-[0.92] font-extrabold tracking-[-0.02em] uppercase">
           {game.away} vs {game.home} odds
         </h1>
-        <p className="font-mono text-sm text-ink-dim">
+        <p className="text-[17px]">
           {info.label} · {formatEt(game.start)} · {game.away} at {game.home}
         </p>
       </div>
@@ -104,7 +104,7 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
       <Freshness updated={board.updated} />
       <GameOdds markets={markets} game={{ league: info.slug, slug: gameSlug(game), path, matchup: `${game.away} vs ${game.home}` }} />
 
-      <section className="flex flex-col gap-3 rounded-xl border border-line p-4 text-sm">
+      <section className="flex flex-col gap-3 rounded-lg bg-surface p-4 text-sm">
         <h2 className="font-semibold">Work the numbers</h2>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li>
@@ -153,7 +153,7 @@ export default async function GamePage({ params }: { params: Promise<{ league: s
               <li key={g.id}>
                 <Link href={gamePath(info.slug, g)} className="block rounded-lg border border-line px-3 py-2 text-sm hover:bg-fill">
                   {g.away} vs {g.home}
-                  <span className="block font-mono text-xs text-ink-dim">{formatEt(g.start)}</span>
+                  <span className="block tabular-nums text-[13px] text-ink-dim">{formatEt(g.start)}</span>
                 </Link>
               </li>
             ))}

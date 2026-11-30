@@ -62,7 +62,7 @@ export function RoundRobinCalculator() {
             id="rr-size"
             value={effectiveSize}
             onChange={(event) => setSize(Number(event.target.value))}
-            className="rounded-lg border border-line bg-surface px-3 py-2 font-mono text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="rounded-lg border border-line bg-surface px-3 py-2 tabular-nums text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           >
             {Array.from({ length: legs.length - 2 }, (_, i) => i + 2).map((s) => (
               <option key={s} value={s}>
@@ -89,7 +89,7 @@ export function RoundRobinCalculator() {
               onClick={() => setLegs((prev) => prev.filter((l) => l.id !== leg.id))}
               disabled={legs.length <= MIN_LEGS}
               aria-label={`Remove selection ${index + 1}`}
-              className="mb-2.5 text-xs text-ink-dim hover:text-negative disabled:opacity-30 disabled:hover:text-ink-dim"
+              className="mb-2.5 text-[13px] text-ink-dim hover:text-negative disabled:opacity-30 disabled:hover:text-ink-dim"
             >
               Remove
             </button>
@@ -100,7 +100,7 @@ export function RoundRobinCalculator() {
         type="button"
         onClick={() => setLegs((prev) => [...prev, { id: nextId.current++, value: "" }])}
         disabled={legs.length >= MAX_LEGS}
-        className="self-start rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent/50 disabled:opacity-40"
+        className="press min-h-10 self-start rounded-full bg-field px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-accent hover:text-accent-ink disabled:opacity-40"
       >
         + Add selection ({legs.length}/{MAX_LEGS})
       </button>

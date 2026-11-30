@@ -18,8 +18,8 @@ function PriceGrid({ prices }: { prices: number[] }) {
     <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
       {prices.map((odds) => (
         <Link key={odds} href={`/odds/${oddsToSlug(odds)}`} className="rounded-lg border border-line bg-surface px-3 py-2 transition-colors hover:border-accent/50">
-          <div className="font-mono text-base font-semibold text-ink">{oddsLabel(odds)}</div>
-          <div className="font-mono text-xs text-ink-dim">{formatImplied(oddsFromAmerican(odds).implied)}</div>
+          <div className="tabular-nums text-base font-semibold text-ink">{oddsLabel(odds)}</div>
+          <div className="tabular-nums text-[13px] text-ink-dim">{formatImplied(oddsFromAmerican(odds).implied)}</div>
         </Link>
       ))}
     </div>

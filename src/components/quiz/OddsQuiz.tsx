@@ -51,8 +51,8 @@ export function OddsQuiz() {
 
   if (done) {
     return (
-      <section aria-live="polite" className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6">
-        <p className="font-mono text-xs tracking-wide text-ink-dim uppercase">Your Odds IQ</p>
+      <section aria-live="polite" className="flex flex-col gap-4 rounded-lg bg-surface p-6">
+        <p className="text-[14px] text-ink-dim">Your Odds IQ</p>
         <p className="font-display text-5xl font-bold">
           {score}/{QUIZ_LENGTH} <span className="text-accent">{quizRating(score)}</span>
         </p>
@@ -76,8 +76,8 @@ export function OddsQuiz() {
   const answered = picked != null;
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5">
-      <div className="flex items-center justify-between font-mono text-xs text-ink-dim">
+    <section className="flex flex-col gap-4 rounded-lg bg-surface p-5">
+      <div className="flex items-center justify-between tabular-nums text-[13px] text-ink-dim">
         <span>
           Question {index + 1} of {quiz.length}
         </span>

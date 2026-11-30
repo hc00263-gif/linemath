@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/layout/PageHead";
+import Image from "next/image";
+import { PHOTOS } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 import { OddsQuiz } from "@/components/quiz/OddsQuiz";
 
@@ -12,17 +15,27 @@ export const metadata: Metadata = pageMetadata({
 
 export default function QuizPage() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
-      <div className="flex flex-col gap-2">
-        <p className="font-mono text-xs tracking-wide text-ink-dim uppercase">Odds IQ</p>
-        <h1 className="font-display text-4xl leading-none font-bold tracking-tight uppercase">How sharp is your betting math?</h1>
-        <p className="max-w-[60ch] text-ink-dim">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40">
+      <PageHead title="How sharp is your betting math?">
+        <p>
           Ten questions on reading odds, implied probability, parlays, vig and break-even rates. Every quiz is different and every answer
           comes with the math behind it.
         </p>
+      </PageHead>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+        <div data-ui className="bg-field p-2 sm:p-3 lg:col-span-7">
+          <div className="bg-surface p-5 sm:p-7">
+            <OddsQuiz />
+          </div>
+        </div>
+        <figure className="lg:col-span-4 lg:col-start-9">
+          <div className="relative aspect-[4/5] overflow-hidden bg-field">
+            <Image src={PHOTOS.coleman.src} alt={PHOTOS.coleman.alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="drift scale-[1.12] object-cover" />
+          </div>
+          <figcaption className="mt-2 text-[14px] text-ink-dim">{PHOTOS.coleman.title}</figcaption>
+        </figure>
       </div>
-      <OddsQuiz />
-      <p className="text-xs text-ink-dim">
+      <p className="max-w-3xl text-[15px] text-ink-dim">
         Just for learning: no prizes, no signup. 21+. Need help? Call 1-800-GAMBLER or see{" "}
         <Link href="/responsible-gambling" className="underline underline-offset-2">
           responsible gambling

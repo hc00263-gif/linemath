@@ -33,7 +33,7 @@ function Tone({ value, children }: { value: number | null; children: React.React
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="flex flex-col gap-1 text-xs font-medium text-ink-dim">
+    <label className="flex flex-col gap-1 text-[13px] font-medium text-ink-dim">
       {label}
       {children}
     </label>
@@ -43,11 +43,11 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Breakdown({ title, rows }: { title: string; rows: ReturnType<typeof groupStats> }) {
   if (rows.length === 0) return null;
   return (
-    <div className="rounded-xl border border-line bg-surface">
-      <h3 className="border-b border-line px-4 py-2.5 text-sm font-semibold">{title}</h3>
+    <div className="rounded-lg bg-surface">
+      <h3 className=" px-4 py-2.5 text-sm font-semibold">{title}</h3>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="text-xs text-ink-dim">
+          <thead className="text-[13px] text-ink-dim">
             <tr>
               <th className="px-4 py-2 font-medium">Group</th>
               <th className="px-2 py-2 text-right font-medium">Bets</th>
@@ -56,9 +56,9 @@ function Breakdown({ title, rows }: { title: string; rows: ReturnType<typeof gro
               <th className="px-4 py-2 text-right font-medium">ROI</th>
             </tr>
           </thead>
-          <tbody className="font-mono tabular-nums">
+          <tbody className="tabular-nums">
             {rows.map((row) => (
-              <tr key={row.key} className="border-t border-line">
+              <tr key={row.key} className="">
                 <td className="px-4 py-2 font-sans">{row.key}</td>
                 <td className="px-2 py-2 text-right">{row.bets}</td>
                 <td className="px-2 py-2 text-right">
@@ -176,16 +176,16 @@ export function BetTracker() {
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-surface p-4">
-            <div className="text-xs font-medium text-ink-dim">{s.label}</div>
-            <div className="mt-1 font-mono text-2xl font-semibold tabular-nums">{s.value}</div>
+          <div key={s.label} className="rounded-lg bg-surface p-4">
+            <div className="text-[13px] font-medium text-ink-dim">{s.label}</div>
+            <div className="mt-1 tabular-nums text-2xl font-semibold">{s.value}</div>
           </div>
         ))}
       </div>
 
       <BankrollChart series={series} />
 
-      <form onSubmit={addBet} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4" aria-label="Add a bet">
+      <form onSubmit={addBet} className="flex flex-col gap-3 rounded-lg bg-surface p-4" aria-label="Add a bet">
         <h2 className="text-sm font-semibold">Add a bet</h2>
         <div className="grid gap-3 sm:grid-cols-4">
           <Field label="Date">
@@ -220,13 +220,13 @@ export function BetTracker() {
             <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Chiefs -3.5" className={inputClass} />
           </Field>
           <Field label="Odds (American)">
-            <input value={oddsText} onChange={(e) => setOddsText(e.target.value)} inputMode="numeric" className={`${inputClass} font-mono`} />
+            <input value={oddsText} onChange={(e) => setOddsText(e.target.value)} inputMode="numeric" className={`${inputClass} tabular-nums`} />
           </Field>
           <Field label="Stake ($)">
-            <input value={stakeText} onChange={(e) => setStakeText(e.target.value)} inputMode="decimal" placeholder="100" className={`${inputClass} font-mono`} />
+            <input value={stakeText} onChange={(e) => setStakeText(e.target.value)} inputMode="decimal" placeholder="100" className={`${inputClass} tabular-nums`} />
           </Field>
           <Field label="Closing odds (optional)">
-            <input value={closingText} onChange={(e) => setClosingText(e.target.value)} inputMode="numeric" placeholder="-120" className={`${inputClass} font-mono`} />
+            <input value={closingText} onChange={(e) => setClosingText(e.target.value)} inputMode="numeric" placeholder="-120" className={`${inputClass} tabular-nums`} />
           </Field>
         </div>
         {error && (
@@ -245,10 +245,10 @@ export function BetTracker() {
         <Breakdown title="By odds range" rows={groupStats(bets, (b) => oddsRange(b.odds))} />
       </div>
 
-      <div className="rounded-xl border border-line bg-surface">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+      <div className="rounded-lg bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
           <h2 className="text-sm font-semibold">Bet log ({bets.length})</h2>
-          <div className="flex flex-wrap gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 text-[13px]">
             <button type="button" onClick={() => fileRef.current?.click()} className="rounded-md border border-line px-2.5 py-1.5 font-medium hover:border-accent/50">
               Import CSV
             </button>
@@ -262,7 +262,7 @@ export function BetTracker() {
           </div>
         </div>
         {notice && (
-          <p role="status" className="border-b border-line px-4 py-2 text-xs text-ink-dim">
+          <p role="status" className=" px-4 py-2 text-[13px] text-ink-dim">
             {notice}
           </p>
         )}
@@ -271,7 +271,7 @@ export function BetTracker() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs text-ink-dim">
+              <thead className="text-[13px] text-ink-dim">
                 <tr>
                   <th className="px-4 py-2 font-medium">Date</th>
                   <th className="px-2 py-2 font-medium">Bet</th>
@@ -283,15 +283,15 @@ export function BetTracker() {
                   <th className="px-4 py-2" />
                 </tr>
               </thead>
-              <tbody className="font-mono tabular-nums">
+              <tbody className="tabular-nums">
                 {rows.map((bet) => {
                   const clv = betClv(bet);
                   return (
-                    <tr key={bet.id} className="border-t border-line">
+                    <tr key={bet.id} className="">
                       <td className="px-4 py-2 whitespace-nowrap">{bet.date}</td>
                       <td className="px-2 py-2 font-sans">
                         <div>{bet.description || "—"}</div>
-                        <div className="text-xs text-ink-dim">
+                        <div className="text-[13px] text-ink-dim">
                           {bet.sport} · {bet.type}
                         </div>
                       </td>
@@ -302,7 +302,7 @@ export function BetTracker() {
                           value={bet.result}
                           onChange={(e) => setBetResult(bet.id, e.target.value as BetResult)}
                           aria-label={`Result for ${bet.description || bet.date}`}
-                          className="rounded-md border border-line bg-surface px-1.5 py-1 font-sans text-xs text-ink"
+                          className="rounded-md border border-line bg-surface px-1.5 py-1 font-sans text-[13px] text-ink"
                         >
                           {(Object.keys(RESULT_LABEL) as BetResult[]).map((r) => (
                             <option key={r} value={r}>
@@ -316,7 +316,7 @@ export function BetTracker() {
                       </td>
                       <td className="px-2 py-2 text-right">{clv === null ? "—" : <Tone value={clv}>{percent(clv)}</Tone>}</td>
                       <td className="px-4 py-2 text-right">
-                        <button type="button" onClick={() => removeBet(bet.id)} aria-label={`Delete bet ${bet.description || bet.date}`} className="text-xs text-ink-dim hover:text-negative">
+                        <button type="button" onClick={() => removeBet(bet.id)} aria-label={`Delete bet ${bet.description || bet.date}`} className="text-[13px] text-ink-dim hover:text-negative">
                           Delete
                         </button>
                       </td>
@@ -329,7 +329,7 @@ export function BetTracker() {
         )}
       </div>
 
-      <p className="text-xs text-ink-dim">
+      <p className="text-[13px] text-ink-dim">
         Your bets are saved only in this browser on this device — LineMath never receives them. Clearing site data deletes them, so use Export CSV to keep a backup.
       </p>
     </div>

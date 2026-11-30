@@ -19,7 +19,7 @@ export function StakeInput({ label = "Stake", value, onChange, id }: StakeInputP
         {label}
       </label>
       <div className="relative">
-        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-ink-dim">
+        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 tabular-nums text-ink-dim">
           $
         </span>
         <input
@@ -30,7 +30,7 @@ export function StakeInput({ label = "Stake", value, onChange, id }: StakeInputP
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="100"
-          className="w-full rounded-lg border border-line bg-surface py-2 pl-6 pr-3 font-mono text-base tabular-nums text-ink outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20"
+          className="w-full rounded-lg border border-line bg-surface py-2 pl-6 pr-3 tabular-nums text-base text-ink outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
       </div>
     </div>

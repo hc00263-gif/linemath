@@ -47,7 +47,7 @@ export function BestOddsBoard({ board }: { board: HubBoard }) {
               aria-selected={market === m.key}
               onClick={() => setMarket(m.key)}
               className={`min-h-9 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                market === m.key ? "bg-surface-raised text-ink shadow-sm" : "text-ink-dim hover:text-ink"
+                market === m.key ? "bg-surface-raised text-ink" : "text-ink-dim hover:text-ink"
               }`}
             >
               {m.label}
@@ -62,20 +62,20 @@ export function BestOddsBoard({ board }: { board: HubBoard }) {
           const sides = orderSides(game.markets[market] ?? [], market);
           const hold = game.vig[market];
           return (
-            <li key={game.id} className="rounded-xl border border-line bg-surface p-4">
+            <li key={game.id} className="rounded-lg bg-surface p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-base font-semibold tracking-tight">
                   <Link href={gamePath(board.league, game)} className="hover:text-accent hover:underline">
                     {game.away} <span className="font-normal text-ink-dim">at</span> {game.home}
                   </Link>
                 </h3>
-                <span className="font-mono text-xs text-ink-dim">{formatEt(game.start)}</span>
+                <span className="tabular-nums text-[13px] text-ink-dim">{formatEt(game.start)}</span>
               </div>
 
               {sides.length === 0 ? (
                 <p className="mt-3 text-sm text-ink-dim">No lines posted for this market yet.</p>
               ) : (
-                <ul className="mt-3 divide-y divide-line">
+                <ul className="mt-3 [&>*:nth-child(even)]:bg-ground">
                   {sides.map((side) => {
                     const books = Object.entries(side.books).sort((a, b) => b[1] - a[1]);
                     return (
@@ -83,18 +83,18 @@ export function BestOddsBoard({ board }: { board: HubBoard }) {
                         <div className="flex items-center justify-between gap-3">
                           <span className="text-sm font-medium">{sideLabel(side, market)}</span>
                           <span className="flex items-center gap-2.5 text-right">
-                            <span className="text-xs text-ink-dim">{bookLabel(side.best.book)}</span>
+                            <span className="text-[13px] text-ink-dim">{bookLabel(side.best.book)}</span>
                             <SlipPriceButton leg={{ key: `${gamePath(board.league, game)}#${market}`, label: market === "h2h" ? `${side.selection} moneyline` : sideLabel(side, market), matchup: `${game.away} vs ${game.home}`, gamePath: gamePath(board.league, game), decimal: side.best.decimal, book: side.best.book }}>
                               {formatPrice(side.best.decimal, format)}
                             </SlipPriceButton>
                           </span>
                         </div>
                         {books.length > 1 && (
-                          <details className="mt-1.5 text-xs text-ink-dim">
+                          <details className="mt-1.5 text-[13px] text-ink-dim">
                             <summary className="cursor-pointer select-none py-1 hover:text-ink">Compare {books.length} books</summary>
                             <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
                               {books.map(([book, price]) => (
-                                <li key={book} className="flex justify-between gap-2 font-mono">
+                                <li key={book} className="flex justify-between gap-2 tabular-nums">
                                   <span className="font-sans">{bookLabel(book)}</span>
                                   <span className={book === side.best.book ? "font-semibold text-accent" : undefined}>
                                     {formatPrice(price, format)}
@@ -110,7 +110,7 @@ export function BestOddsBoard({ board }: { board: HubBoard }) {
                 </ul>
               )}
               {hold != null && (
-                <p className="mt-2 font-mono text-xs text-ink-dim">
+                <p className="mt-2 tabular-nums text-[13px] text-ink-dim">
                   Best-price hold {(hold * 100).toFixed(1)}%{hold < 0 ? " (arbitrage)" : ""}
                 </p>
               )}

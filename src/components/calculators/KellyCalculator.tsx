@@ -59,7 +59,7 @@ export function KellyCalculator() {
             aria-checked={multiplier === m.value}
             onClick={() => setMultiplier(m.value)}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              multiplier === m.value ? "bg-surface-raised text-ink shadow-sm" : "text-ink-dim hover:text-ink"
+              multiplier === m.value ? "bg-surface-raised text-ink" : "text-ink-dim hover:text-ink"
             }`}
           >
             {m.label}

@@ -90,7 +90,7 @@ export function PickemClient({ games }: { games: SlateGame[] }) {
   return (
     <div className="flex flex-col gap-5">
       {!me ? (
-        <form onSubmit={joinContest} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+        <form onSubmit={joinContest} className="flex flex-col gap-3 rounded-lg bg-surface p-4">
           <label htmlFor="pickem-nickname" className="font-semibold">
             Choose a nickname to join
           </label>
@@ -108,16 +108,16 @@ export function PickemClient({ games }: { games: SlateGame[] }) {
               {busy === "join" ? "Joining…" : "Join"}
             </button>
           </div>
-          <p className="text-xs text-ink-dim">
+          <p className="text-[13px] text-ink-dim">
             Shown publicly on the leaderboard. No email, no password: your spot is saved in this browser. Keep it friendly, or it will be removed.
           </p>
         </form>
       ) : (
-        <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-line bg-surface p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-surface p-4">
           <p>
             Playing as <strong>{me.player.nickname}</strong>
           </p>
-          <p className="font-mono text-sm">
+          <p className="tabular-nums text-sm">
             {me.picks.length} pick{me.picks.length === 1 ? "" : "s"} · <span className="text-accent">{me.points.toFixed(2)} pts</span>
           </p>
         </div>
@@ -147,14 +147,14 @@ export function PickemClient({ games }: { games: SlateGame[] }) {
       )}
 
       {shown.length === 0 ? (
-        <p className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-dim">No open games left this week. A new contest starts Monday.</p>
+        <p className="rounded-lg bg-surface p-4 text-sm text-ink-dim">No open games left this week. A new contest starts Monday.</p>
       ) : (
         <ul className="grid gap-3 md:grid-cols-2">
           {shown.map((g) => {
             const mine = picked.get(g.gameKey);
             return (
-              <li key={g.gameKey} className="rounded-xl border border-line bg-surface p-4">
-                <div className="mb-2 flex items-baseline justify-between gap-2 font-mono text-xs text-ink-dim">
+              <li key={g.gameKey} className="rounded-lg bg-surface p-4">
+                <div className="mb-2 flex items-baseline justify-between gap-2 tabular-nums text-[13px] text-ink-dim">
                   <span>{getHubLeague(g.league)?.label ?? g.league}</span>
                   <span>{formatEt(g.start)}</span>
                 </div>
@@ -174,7 +174,7 @@ export function PickemClient({ games }: { games: SlateGame[] }) {
                         } ${!token ? "opacity-70" : ""}`}
                       >
                         <span className="font-medium">{team}</span>
-                        <span className="font-mono text-xs text-ink-dim">
+                        <span className="tabular-nums text-[13px] text-ink-dim">
                           {formatPrice(price, "american")} · win = {pickPoints(price).toFixed(2)} pts
                         </span>
                       </button>

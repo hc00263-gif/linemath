@@ -48,7 +48,7 @@ export function TeaserCalculator() {
             id="teaser-legs"
             value={legCount}
             onChange={(event) => setLegCount(Number(event.target.value))}
-            className="rounded-lg border border-line bg-surface px-3 py-2 font-mono text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="rounded-lg border border-line bg-surface px-3 py-2 tabular-nums text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           >
             {LEG_OPTIONS.map((n) => (
               <option key={n} value={n}>

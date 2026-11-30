@@ -12,7 +12,7 @@ export function SlipPriceButton({ leg, children }: { leg: SlipLeg; children: Rea
       onClick={() => toggleLeg(leg)}
       aria-pressed={active}
       title={active ? "Remove from parlay slip" : "Add to parlay slip"}
-      className={`min-h-9 min-w-16 rounded-md px-2 py-1 text-center font-mono text-sm font-semibold transition-colors ${
+      className={`min-h-9 min-w-16 rounded-md px-2 py-1 text-center tabular-nums text-sm font-semibold transition-colors ${
         active ? "bg-accent text-accent-ink" : "bg-fill text-accent hover:bg-accent-soft"
       }`}
     >

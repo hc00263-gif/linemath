@@ -195,7 +195,7 @@ export interface LeaderRow {
 export async function leaderboard(week: string, limit = 50): Promise<LeaderRow[]> {
   if (!isPickemConfigured()) return [];
   const r = redis();
-  const rows = (await r.zrange(K.board(week), 0, limit - 1, { rev: true, withScores: true })) as (string | number)[];
+  const rows = ((await r.zrange(K.board(week), 0, limit - 1, { rev: true, withScores: true })) ?? []) as (string | number)[];
   const entries: { id: string; points: number }[] = [];
   for (let i = 0; i < rows.length; i += 2) entries.push({ id: String(rows[i]), points: Number(rows[i + 1]) });
   if (entries.length === 0) return [];

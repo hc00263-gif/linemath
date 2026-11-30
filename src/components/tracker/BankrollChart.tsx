@@ -9,7 +9,7 @@ const PAD = { top: 16, right: 16, bottom: 22, left: 16 };
 export function BankrollChart({ series }: { series: SeriesPoint[] }) {
   if (series.length < 2) {
     return (
-      <div className="flex h-[200px] items-center justify-center rounded-xl border border-line bg-surface px-4 text-center text-sm text-ink-dim">
+      <div className="flex h-[200px] items-center justify-center rounded-lg bg-surface px-4 text-center text-sm text-ink-dim">
         Settle at least two bets to see your profit curve.
       </div>
     );
@@ -25,7 +25,7 @@ export function BankrollChart({ series }: { series: SeriesPoint[] }) {
   const last = series[series.length - 1];
   const positive = last.cumulative >= 0;
   return (
-    <figure className="rounded-xl border border-line bg-surface p-4">
+    <figure className="rounded-lg bg-surface p-4">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -43,7 +43,7 @@ export function BankrollChart({ series }: { series: SeriesPoint[] }) {
           {last.date}
         </text>
       </svg>
-      <figcaption className="mt-1 flex justify-between font-mono text-xs text-ink-dim">
+      <figcaption className="mt-1 flex justify-between tabular-nums text-[13px] text-ink-dim">
         <span>Low {formatCurrency(min)}</span>
         <span>High {formatCurrency(max)}</span>
       </figcaption>

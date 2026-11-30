@@ -34,12 +34,12 @@ export default async function LeagueOddsPage({ params }: { params: Promise<{ lea
   const board = await getHubBoard(info.slug);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 pt-10 pb-28 sm:px-8 sm:pt-14 sm:pb-40 [&>*]:max-w-[1040px]">
       <div className="flex flex-col gap-2">
         <Link href="/best-odds" className="text-sm text-ink-dim hover:text-ink">
           ← All leagues
         </Link>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">{info.label} Odds</h1>
+        <h1 className="max-w-[18ch] font-display text-[clamp(44px,6.2vw,100px)] leading-[0.88] font-extrabold tracking-[-0.02em] uppercase">{info.label} Odds</h1>
         <p className="text-sm text-ink-dim">
           Best price on every side, with every book a tap away. Highlighted prices are the best available.
         </p>

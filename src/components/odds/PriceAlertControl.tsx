@@ -109,7 +109,7 @@ export function PriceAlertControl(props: PriceAlertControlProps) {
 
   if (existing) {
     return (
-      <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-ink-dim">
+      <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-ink-dim">
         <span className="text-positive">Alert set at {existing.target > 0 ? `+${existing.target}` : existing.target} or better</span>
         <button type="button" onClick={() => remove(existing)} disabled={status.busy} className="underline underline-offset-2 hover:text-ink">
           Remove
@@ -119,7 +119,7 @@ export function PriceAlertControl(props: PriceAlertControlProps) {
   }
 
   return (
-    <div className="mt-1.5 text-xs text-ink-dim">
+    <div className="mt-1.5 text-[13px] text-ink-dim">
       {!open ? (
         <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-8 items-center gap-1 underline-offset-2 hover:text-ink hover:underline">
           <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5 fill-current">
@@ -141,7 +141,7 @@ export function PriceAlertControl(props: PriceAlertControlProps) {
             value={target}
             onChange={(e) => setTarget(e.target.value)}
             inputMode="numeric"
-            className="w-20 rounded-md border border-line bg-surface px-2 py-1 font-mono text-sm text-ink focus:border-accent focus:outline-none"
+            className="w-20 rounded-md border border-line bg-surface px-2 py-1 tabular-nums text-sm text-ink focus:border-accent focus:outline-none"
           />
           <span>or better (now {formatPrice(props.bestDecimal, "american")})</span>
           <button type="submit" disabled={status.busy} className="rounded-md bg-accent px-2.5 py-1 font-semibold text-accent-ink disabled:opacity-50">
