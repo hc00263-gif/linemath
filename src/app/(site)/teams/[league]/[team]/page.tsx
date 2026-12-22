@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { INDEX_LONG_TAIL } from "@/lib/sitePages";
 import { getHubLeague } from "@/lib/hub/leagues";
 import { getAllHubBoards, getHubBoard, isHubConfigured } from "@/lib/hub/store";
 import { findTeam, gamePath, gamesForTeam, listTeams, mainLine, upcomingGames } from "@/lib/hub/games";
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ league: s
     title: `${team.name} Odds — Moneyline, Spread & Total Across Sportsbooks`,
     description: `Best available ${team.name} odds for every upcoming ${info.label} game, compared across sportsbooks, with links to the full line for each matchup.`,
     path: `/teams/${info.slug}/${team.slug}`,
+    noindex: !INDEX_LONG_TAIL,
   });
 }
 

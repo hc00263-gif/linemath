@@ -20,6 +20,7 @@ export function GET() {
     ...GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.description}`),
     "",
     "## Odds data",
+    `- [Player prop checker](${SITE_URL}/prop-checker): NBA, NHL and NFL hit rates against any line, with the break-even rate for the price`,
     `- [Best odds](${SITE_URL}/best-odds): best price on every side of every game across US sportsbooks, refreshed several times a day`,
     ...HUB_LEAGUES.map((l) => `- [${l.label} odds](${SITE_URL}/best-odds/${l.slug}): every ${l.label} game, with per-game pages and team pages`),
     `- [Arbitrage finder](${SITE_URL}/best-odds/arbs) and [outlier lines](${SITE_URL}/best-odds/outliers)`,

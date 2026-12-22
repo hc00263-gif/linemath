@@ -8,6 +8,12 @@ export interface SportsToolMeta {
 /** Single source of truth for sports-data tool routes/nav/homepage cards. */
 export const SPORTS_TOOLS: SportsToolMeta[] = [
   {
+    slug: "prop-checker",
+    title: "Player Prop Checker: NBA, NHL & NFL Hit Rates",
+    shortTitle: "Prop Checker",
+    description: "Free player prop checker: see how often an NBA, NHL or NFL player cleared a line over the last 5, 10 and all games, and the win rate your odds need.",
+  },
+  {
     slug: "best-odds",
     title: "Best Odds Today — Compare Lines Across Sportsbooks",
     shortTitle: "Best Odds",

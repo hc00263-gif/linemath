@@ -47,6 +47,7 @@ const READOUTS: Record<string, { input: string; output: string }> = {
   "bet-tracker": { input: "Bets saved on your device", output: "ROI and CLV" },
   "best-odds": { input: "NFL, NBA, NHL, NCAAF, UFC", output: "best price" },
   pickem: { input: "+200 underdog wins", output: "20 points" },
+  "prop-checker": { input: "Any player, any line", output: "hit rate" },
   futures: { input: "Super Bowl, NBA, Stanley Cup", output: "fair chance" },
   daily: { input: "Five questions a day", output: "keep the streak" },
   calendar: { input: "NBA, NFL, NHL, MLB", output: "+ tennis majors" },
@@ -65,7 +66,7 @@ const GROUPS: { title: string; slugs: string[] }[] = [
     slugs: ["no-vig-calculator", "vig-calculator", "ev-calculator", "kelly-calculator", "clv-calculator", "arbitrage-calculator", "hedge-calculator", "bonus-bet-calculator", "profit-boost-calculator"],
   },
   { title: "Fantasy and tracking", slugs: ["fantasy-points-calculator", "draft-pick-calculator", "bet-tracker"] },
-  { title: "Odds boards", slugs: ["best-odds", "futures", "news"] },
+  { title: "Odds boards", slugs: ["prop-checker", "best-odds", "futures", "news"] },
   { title: "Play for free", slugs: ["daily", "pickem"] },
   { title: "Scores and players", slugs: ["calendar", "matches", "players"] },
 ];
@@ -279,19 +280,19 @@ export default async function Home() {
 
       {/* One word is the button. */}
       <Link
-        href="/pickem"
+        href="/prop-checker"
         className="group relative block min-h-[46svh] overflow-hidden bg-accent text-accent-ink transition-colors duration-0 hover:bg-ink hover:text-ground focus-visible:bg-ink focus-visible:text-ground sm:min-h-[60svh]"
       >
         <span className={`${frame} relative flex min-h-[46svh] flex-col justify-between pt-6 pb-6 sm:min-h-[60svh] sm:pt-8`}>
           <span className="flex items-start justify-between gap-6">
             <span className="max-w-[36ch] text-[17px] leading-snug sm:text-[20px]">
-              <strong className="font-semibold">The free weekly pick&apos;em.</strong> Pick winners with just a nickname. Underdogs score more, exactly like the real line.
+              <strong className="font-semibold">The free prop checker.</strong> Pick a player and a line. See how often they cleared it, and what your price needs.
             </span>
             <svg aria-hidden="true" viewBox="0 0 48 48" className="h-8 w-8 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 sm:h-12 sm:w-12">
               <path d="M12 36L36 12M16 12h20v20" fill="none" stroke="currentColor" strokeWidth="3.5" />
             </svg>
           </span>
-          <span className="block font-display text-[25vw] leading-[0.78] font-black tracking-[-0.03em] uppercase sm:text-[clamp(120px,24.5vw,380px)]">Predict</span>
+          <span className="block font-display text-[25vw] leading-[0.78] font-black tracking-[-0.03em] uppercase sm:text-[clamp(120px,24.5vw,380px)]">Check it</span>
         </span>
       </Link>
     </>

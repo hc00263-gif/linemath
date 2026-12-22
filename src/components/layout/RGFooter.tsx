@@ -7,6 +7,7 @@ const FOOTER_LINKS: [string, string][] = [
   ["/guides", "Guides"],
   ["/quiz", "Odds quiz"],
   ["/pickem", "Pick'em"],
+  ["/daily", "The Daily Line"],
   ["/odds", "Odds explained"],
   ["/embed", "Embed a calculator"],
   ["/responsible-gambling", "Responsible gambling"],

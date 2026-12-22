@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { INDEX_LONG_TAIL } from "@/lib/sitePages";
 import { getHubLeague } from "@/lib/hub/leagues";
 import { parseHubTime } from "@/lib/hub/slugs";
 import { getAllHubBoards, getHubBoard, isHubConfigured } from "@/lib/hub/store";
@@ -48,6 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ league: s
     title: `${game.away} vs ${game.home} Odds & Line Movement (${day})`,
     description: `${game.away} vs ${game.home} odds compared across sportsbooks: best moneyline, spread and total prices, fair no-vig odds, and how the line has moved.`,
     path: gamePath(info.slug, game),
+    noindex: !INDEX_LONG_TAIL,
   });
 }
 

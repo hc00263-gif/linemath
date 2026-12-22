@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { INDEX_LONG_TAIL } from "@/lib/sitePages";
 import { ALL_ODDS, neighbors, oddsFacts, oddsLabel, oddsToSlug, slugToOdds } from "@/lib/oddsPages";
 import { formatAmerican, formatCurrency, formatDecimal, formatFractional, formatImplied } from "@/lib/odds/format";
 import { InfoPage } from "@/components/layout/InfoPage";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: `${f.label} Odds Explained: Payout, Decimal & Win Probability`,
     description: `${f.label} odds mean ${f.isFavorite ? `you bet ${formatCurrency(f.stakeToWin100)} to win $100` : `a $100 bet wins ${formatCurrency(100 * (f.odds.decimal - 1))}`}. That is ${formatDecimal(f.odds.decimal)} in decimal odds, ${formatFractional(f.odds.fractional)} fractional, and a ${formatImplied(f.odds.implied)} implied win probability.`,
     path: `/odds/${slug}`,
+    noindex: !INDEX_LONG_TAIL,
   });
 }
 

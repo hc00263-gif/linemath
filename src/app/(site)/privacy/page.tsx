@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const LAST_UPDATED = "November 29, 2026";
+const LAST_UPDATED = "December 22, 2026";
 const link = "text-accent underline underline-offset-2";
 
 export default function PrivacyPage() {
@@ -19,11 +19,17 @@ export default function PrivacyPage() {
     <InfoPage title="Privacy Policy" intro="LineMath has no accounts and never asks for your name, email or payment details.">
       <P>Last updated {LAST_UPDATED}. This policy covers linemath.com, run by LineMath (&quot;we&quot;).</P>
       <H2>Calculators</H2>
-      <P>Stakes, odds, and results are computed in your browser and are never transmitted to or stored on our servers.</P>
+      <P>Calculator stakes, odds, and results are computed in your browser and are never transmitted to or stored on our servers.</P>
       <H2>What we do collect</H2>
       <UL>
         <li>
           <strong className="text-ink">Aggregate analytics:</strong> we use Vercel Analytics to count page views and referrers. It is cookie-free and does not build personal profiles.
+        </li>
+        <li>
+          <strong className="text-ink">Tool counts:</strong> we keep a daily tally of how many visits used each tool and how many came back. It holds totals only: no ID, and nothing you typed. To tell a return visit from a first one, your browser stores the date of your first visit; that date is never sent to us.
+        </li>
+        <li>
+          <strong className="text-ink">Prop checker:</strong> the league and player you look up are sent to our server so it can fetch their public game log from ESPN. We don&apos;t save your lookups, and your line and price stay in your browser.
         </li>
         <li>
           <strong className="text-ink">Breaking-news alerts (optional):</strong> if you turn them on, your browser&apos;s push subscription (an anonymous endpoint and keys supplied by your browser) is stored so we can send alerts. Turn alerts off on the News page to delete it; we also delete it automatically once your browser reports it is no longer valid.
@@ -35,7 +41,7 @@ export default function PrivacyPage() {
           <strong className="text-ink">Pick&apos;em (optional):</strong> if you join, we store the nickname you choose (shown publicly on the leaderboard), your picks and points, and a scrambled copy of a random code saved in your browser that identifies you. There is no email or password. We keep this so past leaderboards stay accurate; ask us to remove your nickname and picks at any time.
         </li>
         <li>
-          <strong className="text-ink">Abuse protection:</strong> to stop spam, we count requests to alerts, news alerts and the pick&apos;em per IP address. Those counters expire within an hour.
+          <strong className="text-ink">Abuse protection:</strong> to stop spam, we count requests to alerts, news alerts, the pick&apos;em, the prop checker and tool counts per IP address. Those counters expire within an hour.
         </li>
         <li>
           <strong className="text-ink">Email you send us:</strong> if you write to us, we keep your message and email address so we can reply. We don&apos;t add you to any mailing list.
@@ -50,7 +56,7 @@ export default function PrivacyPage() {
       <H2>Cookies and storage on your device</H2>
       <P>
         LineMath sets no cookies and uses no advertising or cross-site trackers. A few features save data in your browser&apos;s local
-        storage so they work without an account: your parlay slip, bet tracker, the list of price alerts you set, and your pick&apos;em
+        storage so they work without an account (and a first-visit date, described above): your parlay slip, bet tracker, the list of price alerts you set, and your pick&apos;em
         code. Quiz answers are never sent anywhere. That data never leaves your device unless a feature above says so, and clearing your
         browser data deletes it.
       </P>

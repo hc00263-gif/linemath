@@ -8,6 +8,7 @@ import { checkPriceAlerts, type CheckSummary } from "@/lib/alerts/store";
 import { gradePickem } from "@/lib/pickem/store";
 import { recordLineHistory } from "@/lib/hub/history";
 import { snapshotFutures } from "@/lib/futures/store";
+import { submitDailyPages } from "@/lib/indexnow";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -65,6 +66,15 @@ export async function POST(request: NextRequest) {
     futures = { error: "futures snapshot failed" };
   }
 
+  // Tell Bing and friends once a day that the odds pages changed.
+  let indexNow: Awaited<ReturnType<typeof submitDailyPages>> | { error: string };
+  try {
+    indexNow = await submitDailyPages();
+  } catch (err) {
+    console.error(`[indexnow] ping failed: ${err instanceof Error ? err.message : String(err)}`);
+    indexNow = { error: "indexnow failed" };
+  }
+
   try {
     const fetched = await fetchAllSources();
     const unseen = await filterUnseen(fetched);
@@ -87,10 +97,11 @@ export async function POST(request: NextRequest) {
       pickem,
       lines,
       futures,
+      indexNow,
     });
   } catch (err) {
     console.error(`[news] ingest run failed: ${err instanceof Error ? err.message : String(err)}`);
-    return NextResponse.json({ error: "Ingest run failed", alerts, pickem, lines, futures }, { status: 500 });
+    return NextResponse.json({ error: "Ingest run failed", alerts, pickem, lines, futures, indexNow }, { status: 500 });
   }
 }
 

@@ -43,11 +43,11 @@ export function Header() {
           <Link href="/guides" className={linkClass}>
             Guides
           </Link>
-          <Link href="/pickem" className={linkClass}>
-            Pick&apos;em
+          <Link href="/prop-checker" className={linkClass}>
+            Props
           </Link>
-          <Link href="/daily" className={`${linkClass} max-[400px]:hidden`}>
-            Daily
+          <Link href="/bet-tracker" className={`${linkClass} max-[400px]:hidden`}>
+            Tracker
           </Link>
         </nav>
         <Link

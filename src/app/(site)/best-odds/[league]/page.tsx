@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { isIndexedLeague } from "@/lib/sitePages";
 import { HUB_LEAGUES, getHubLeague } from "@/lib/hub/leagues";
 import { getHubBoard, isHubConfigured } from "@/lib/hub/store";
 import { BestOddsBoard } from "@/components/odds/BestOddsBoard";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ league: s
     title: `${info.label} Odds — Best Lines Across Sportsbooks`,
     description: `Compare ${info.label} moneyline, spread and total prices across sportsbooks and see the best available price on every side.`,
     path: `/best-odds/${info.slug}`,
+    noindex: !isIndexedLeague(info.slug),
   });
 }
 
