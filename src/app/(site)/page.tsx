@@ -48,6 +48,7 @@ const READOUTS: Record<string, { input: string; output: string }> = {
   "best-odds": { input: "NFL, NBA, NHL, NCAAF, UFC", output: "best price" },
   pickem: { input: "+200 underdog wins", output: "20 points" },
   "prop-checker": { input: "Any player, any line", output: "hit rate" },
+  "props/nba": { input: "Every posted line today", output: "all rows free" },
   futures: { input: "Super Bowl, NBA, Stanley Cup", output: "fair chance" },
   daily: { input: "Five questions a day", output: "keep the streak" },
   calendar: { input: "NBA, NFL, NHL, MLB", output: "+ tennis majors" },
@@ -66,7 +67,7 @@ const GROUPS: { title: string; slugs: string[] }[] = [
     slugs: ["no-vig-calculator", "vig-calculator", "ev-calculator", "kelly-calculator", "clv-calculator", "arbitrage-calculator", "hedge-calculator", "bonus-bet-calculator", "profit-boost-calculator"],
   },
   { title: "Fantasy and tracking", slugs: ["fantasy-points-calculator", "draft-pick-calculator", "bet-tracker"] },
-  { title: "Odds boards", slugs: ["prop-checker", "best-odds", "futures", "news"] },
+  { title: "Odds boards", slugs: ["prop-checker", "props/nba", "best-odds", "futures", "news"] },
   { title: "Play for free", slugs: ["daily", "pickem"] },
   { title: "Scores and players", slugs: ["calendar", "matches", "players"] },
 ];

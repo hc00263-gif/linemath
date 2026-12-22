@@ -21,6 +21,7 @@ export function GET() {
     "",
     "## Odds data",
     `- [Player prop checker](${SITE_URL}/prop-checker): NBA, NHL and NFL hit rates against any line, with the break-even rate for the price`,
+    `- Daily prop hit-rate sheets: [NBA](${SITE_URL}/props/nba), [NHL](${SITE_URL}/props/nhl), [NFL](${SITE_URL}/props/nfl); [graded daily test](${SITE_URL}/props/record); [NFL defense vs position](${SITE_URL}/props/nfl-defense-vs-position)`,
     `- [Best odds](${SITE_URL}/best-odds): best price on every side of every game across US sportsbooks, refreshed several times a day`,
     ...HUB_LEAGUES.map((l) => `- [${l.label} odds](${SITE_URL}/best-odds/${l.slug}): every ${l.label} game, with per-game pages and team pages`),
     `- [Arbitrage finder](${SITE_URL}/best-odds/arbs) and [outlier lines](${SITE_URL}/best-odds/outliers)`,

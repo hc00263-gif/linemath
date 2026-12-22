@@ -59,6 +59,8 @@ export const STATS: Record<PropLeague, StatDef[]> = {
 };
 
 export interface PropGame {
+  /** ESPN event id. */
+  event: string;
   date: string;
   opponent: string;
   home: boolean;

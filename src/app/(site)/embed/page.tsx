@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 function snippet(slug: string, title: string, height: number) {
-  return `<iframe src="${SITE_URL}/embed/${slug}" width="100%" height="${height}" style="border:0;max-width:640px" loading="lazy" title="${title} by LineMath"></iframe>`;
+  return `<iframe src="${SITE_URL}/embed/${slug}" width="100%" height="${height}" style="border:0;max-width:640px" loading="lazy" title="${title} by LineMath"></iframe>\n<p style="font-size:13px">Calculator by <a href="${SITE_URL}">LineMath</a></p>`;
 }
 
 export default function EmbedDocsPage() {
@@ -38,7 +38,7 @@ export default function EmbedDocsPage() {
       </div>
       <H2>Good to know</H2>
       <P>
-        Each embed shows a small &quot;by LineMath&quot; credit that links to the full calculator; please leave it in place. Calculations run in
+        The line under the frame credits LineMath. We&apos;d love you to keep it, but it&apos;s your page and it&apos;s optional. Calculations run in
         the visitor&apos;s browser, and embedded pages are kept out of search results so they never compete with your own page. The
         calculators are informational only and are intended for adults 21+.
       </P>

@@ -101,7 +101,7 @@ export function parseGameLog(league: PropLeague, data: unknown): PropGame[] {
         if (v !== null) values[def.key] = v;
       }
       if (Object.keys(values).length === 0) continue;
-      games.set(id, { date: str(event.gameDate), opponent: str(obj(event.opponent).abbreviation), home: event.atVs !== "@", values });
+      games.set(id, { event: id, date: str(event.gameDate), opponent: str(obj(event.opponent).abbreviation), home: event.atVs !== "@", values });
     }
   }
   return [...games.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
@@ -113,36 +113,47 @@ function american(item: Json): number | null {
 }
 
 /**
- * A player's over/under lines. The feed lists each market twice without naming the side; the over comes
- * first. (Checked 2026-12-22 against the "N+" milestone prices: 403 of 403 NBA and NHL props.)
+ * Every player's over/under lines, by athlete id. The feed lists each market twice without naming the side;
+ * the over comes first. (Checked 2026-12-22 against the "N+" milestone prices: 403 of 403 NBA and NHL props.)
  */
-export function parseLines(league: PropLeague, items: unknown[], athleteId: string): PostedLine[] {
-  const pairs = new Map<string, { line: number; price: number | null; updated: string }[]>();
+export function parseAllLines(league: PropLeague, items: unknown[]): Map<string, PostedLine[]> {
+  const defs = new Map(STATS[league].map((d) => [d.market, d.key]));
+  const pairs = new Map<string, { athlete: string; stat: string; sides: { line: number; price: number | null; updated: string }[] }>();
   for (const raw of items) {
     const item = obj(raw);
-    if (!str(obj(item.athlete).$ref).includes(`/athletes/${athleteId}?`)) continue;
-    const market = str(obj(item.type).name).replace(/\s*\(incl\. overtime\)$/i, "");
-    const def = STATS[league].find((d) => d.market === market);
+    const athlete = /\/athletes\/(\d+)/.exec(str(obj(item.athlete).$ref))?.[1];
+    const stat = defs.get(str(obj(item.type).name).replace(/\s*\(incl\. overtime\)$/i, ""));
     const line = Number(obj(obj(item.current).target).value);
-    if (!def || !Number.isFinite(line)) continue;
-    pairs.set(def.key, [...(pairs.get(def.key) ?? []), { line, price: american(item), updated: str(item.lastUpdated) }]);
+    if (!athlete || !stat || !Number.isFinite(line)) continue;
+    const pair = pairs.get(`${athlete}:${stat}`) ?? { athlete, stat, sides: [] };
+    pair.sides.push({ line, price: american(item), updated: str(item.lastUpdated) });
+    pairs.set(`${athlete}:${stat}`, pair);
   }
-  const out: PostedLine[] = [];
-  for (const [stat, sides] of pairs) {
+  const out = new Map<string, PostedLine[]>();
+  for (const { athlete, stat, sides } of pairs.values()) {
     // Anything other than one matching pair is ambiguous, so it isn't shown.
     if (sides.length !== 2 || sides[0].line !== sides[1].line) continue;
-    out.push({ stat, line: sides[0].line, over: sides[0].price, under: sides[1].price, updated: sides[0].updated || null });
+    out.set(athlete, [...(out.get(athlete) ?? []), { stat, line: sides[0].line, over: sides[0].price, under: sides[1].price, updated: sides[0].updated || null }]);
   }
   return out;
 }
 
-async function loadLines(league: PropLeague, eventId: string, athleteId: string): Promise<PostedLine[]> {
+export function parseLines(league: PropLeague, items: unknown[], athleteId: string): PostedLine[] {
+  return parseAllLines(league, items).get(athleteId) ?? [];
+}
+
+/** All posted lines for one game. */
+export async function loadGameLines(league: PropLeague, eventId: string): Promise<Map<string, PostedLine[]>> {
   const base = `https://sports.core.api.espn.com/v2/sports/${sportOf(league)}/leagues/${league}/events/${eventId}/competitions/${eventId}/odds/100/propBets?limit=1000`;
   const first = await getJson(base, 600);
-  if (!first) return [];
+  if (!first) return new Map();
   const pages = Math.min(4, Number(first.pageCount) || 1);
   const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => getJson(`${base}&page=${i + 2}`, 600)));
-  return parseLines(league, [first, ...rest].flatMap((p) => arr(p?.items)), athleteId);
+  return parseAllLines(league, [first, ...rest].flatMap((p) => arr(p?.items)));
+}
+
+export async function loadGameLog(league: PropLeague, athleteId: string): Promise<PropGame[]> {
+  return parseGameLog(league, await getJson(`${web(league)}/athletes/${athleteId}/gamelog`, 1800));
 }
 
 export interface PlayerProps {
@@ -158,7 +169,7 @@ export async function loadPlayer(league: PropLeague, athleteId: string): Promise
   const [slate, profile, log] = await Promise.all([
     loadSlate(league),
     getJson(`${web(league)}/athletes/${athleteId}`, 86_400),
-    getJson(`${web(league)}/athletes/${athleteId}/gamelog`, 1800),
+    loadGameLog(league, athleteId),
   ]);
   const game = slate.find((g) => g.players.some((p) => p.id === athleteId));
   const athlete = obj(profile?.athlete);
@@ -170,8 +181,8 @@ export async function loadPlayer(league: PropLeague, athleteId: string): Promise
     name,
     team: listed?.team || str(obj(athlete.team).abbreviation),
     next: game ? { away: game.away, home: game.home, start: game.start } : null,
-    games: parseGameLog(league, log),
-    lines: game ? await loadLines(league, game.id, athleteId) : [],
+    games: log,
+    lines: game ? ((await loadGameLines(league, game.id)).get(athleteId) ?? []) : [],
   };
 }
 

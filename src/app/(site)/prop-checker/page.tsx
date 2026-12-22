@@ -5,6 +5,7 @@ import { getSportsTool } from "@/lib/sportsTools";
 import { PageHead } from "@/components/layout/PageHead";
 import { H2, P, UL } from "@/components/layout/Prose";
 import { BreadcrumbSchema, FaqSchema, WebApplicationSchema } from "@/components/layout/Schema";
+import { PropsNav } from "@/components/props/PropsNav";
 import { PropChecker } from "@/components/props/PropChecker";
 
 const meta = getSportsTool("prop-checker")!;
@@ -39,6 +40,7 @@ export default function PropCheckerPage() {
       <PageHead title="Player prop checker">
         <p>Pick an NBA, NHL or NFL player and a line. See how often they cleared it this season, and the win rate your price needs.</p>
       </PageHead>
+      <PropsNav current="/prop-checker" />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-12 lg:col-span-8">

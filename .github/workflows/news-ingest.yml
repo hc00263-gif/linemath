@@ -22,3 +22,15 @@ jobs:
             echo "Ingest call failed with status $status"
             exit 1
           fi
+
+      # Prop sheets, one league per call. Each call skips itself if the sheet is under 45 minutes old.
+      - name: Build prop sheets
+        if: always()
+        run: |
+          failed=0
+          for league in nba nhl nfl; do
+            curl -sS --fail-with-body --max-time 70 -X POST "https://www.linemath.com/api/props/build?league=$league" \
+              -H "x-news-ingest-secret: ${{ secrets.NEWS_INGEST_SECRET }}" || failed=1
+            echo
+          done
+          exit $failed

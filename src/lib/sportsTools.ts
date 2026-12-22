@@ -20,6 +20,12 @@ export const SPORTS_TOOLS: SportsToolMeta[] = [
     description: "Compare NFL, NBA, NHL, college football, UFC and soccer odds across sportsbooks: the best price on every side, plus an arbitrage finder and outlier lines.",
   },
   {
+    slug: "props/nba",
+    title: "Prop Hit Rates Today: NBA, NHL & NFL Cheat Sheets",
+    shortTitle: "Prop Cheat Sheets",
+    description: "Free daily hit rates for every posted NBA, NHL and NFL player prop, next to the win rate each price needs.",
+  },
+  {
     slug: "futures",
     title: "Championship Odds — Super Bowl, NBA, Stanley Cup & World Series",
     shortTitle: "Championship Odds",

@@ -1,7 +1,7 @@
 import { CALCULATORS } from "@/lib/calculators";
 
 /** Everything we count. Fixed names only, so nothing a visitor types can end up in the counts. */
-const EXTRA = ["prop-checker", "daily", "quiz", "pickem", "best-odds", "futures"];
+const EXTRA = ["prop-checker", "props", "daily", "quiz", "pickem", "best-odds", "futures"];
 export const TOOL_EVENTS = new Set([...CALCULATORS.map((c) => c.slug), ...EXTRA]);
 
 export function isUsageEvent(name: unknown): name is string {

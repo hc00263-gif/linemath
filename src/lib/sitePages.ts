@@ -14,9 +14,10 @@ const INDEXED_LEAGUES = ["nfl", "nba", "nhl", "ncaaf"];
 export const isIndexedLeague = (slug: string) => INDEX_LONG_TAIL || INDEXED_LEAGUES.includes(slug);
 
 /** Pages whose content changes every day. */
-export const DAILY_PAGES = ["/best-odds", ...INDEXED_LEAGUES.map((l) => `/best-odds/${l}`), "/futures", ...FUTURES_MARKETS.map((m) => `/futures/${m.slug}`)];
+export const DAILY_PAGES = ["/props/nba", "/props/nhl", "/best-odds", ...INDEXED_LEAGUES.map((l) => `/best-odds/${l}`), "/futures", ...FUTURES_MARKETS.map((m) => `/futures/${m.slug}`)];
 
+const PROPS = ["/props/nba", "/props/nhl", "/props/nfl", "/props/nfl-defense-vs-position", "/props/record"];
 const TOOLS = ["/prop-checker", ...CALCULATORS.map((c) => `/${c.slug}`)];
 const READING = ["/guides", ...GUIDES.map((g) => `/guides/${g.slug}`), "/odds", "/quiz", "/about"];
 
-export const CORE_PAGES = ["", ...TOOLS, ...DAILY_PAGES, ...READING];
+export const CORE_PAGES = [...new Set(["", ...TOOLS, ...PROPS, ...DAILY_PAGES, ...READING])];
