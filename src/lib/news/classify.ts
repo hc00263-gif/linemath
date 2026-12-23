@@ -2,14 +2,11 @@ import { NewsItem } from "./types";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 /**
- * A current OpenRouter free-tier (":free" suffix) model. The free roster changes as
- * providers adjust hosting — check https://openrouter.ai/models?max_price=0 if this
- * one disappears or starts rate-limiting persistently, and swap the constant below.
- * (Switched from z-ai/glm-5.2:free on 2026-09-01 after it started returning HTTP 429
- * "temporarily rate-limited upstream" on every request, even single-item batches —
- * chose this one for its high weekly volume, a rough proxy for available capacity.)
+ * Free OpenRouter models only, tried in order: OpenRouter moves to the next when one is down, rate-limited
+ * or withdrawn. The free roster changes often, so the last entry is OpenRouter's own router, which picks
+ * any free model. Current list: https://openrouter.ai/models?max_price=0
  */
-const MODEL = "minimax/minimax-m3:free";
+const MODELS = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "openrouter/free"];
 /** Keep batches small: fewer tokens per call, and one bad item can't derail the whole batch. */
 const BATCH_SIZE = 25;
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -74,7 +71,7 @@ async function classifyBatch(items: NewsItem[], attempt = 0): Promise<NewsItem[]
         "X-Title": "LineMath News Classifier",
       },
       body: JSON.stringify({
-        model: MODEL,
+        models: MODELS,
         messages: [{ role: "user", content: buildPrompt(items) }],
         temperature: 0,
       }),
