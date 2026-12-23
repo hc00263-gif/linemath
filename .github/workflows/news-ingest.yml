@@ -2,9 +2,8 @@ name: News ingest
 
 on:
   schedule:
-    # Every 5 minutes. GitHub Actions cron is best-effort under load, not exact —
-    # fine for "near real time" news, not a hard real-time guarantee.
-    - cron: "*/5 * * * *"
+    # Backup only: QStash (Upstash) calls the same endpoints every 30 to 60 minutes.
+    - cron: "17 */6 * * *"
   workflow_dispatch: {}
 
 jobs:

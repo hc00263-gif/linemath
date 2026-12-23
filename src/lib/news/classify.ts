@@ -123,7 +123,7 @@ async function classifyBatch(items: NewsItem[], attempt = 0): Promise<NewsItem[]
  *
  * Batches run sequentially rather than in parallel: the free-tier model's shared pool
  * rate-limits hard under concurrency, so firing many batches at once (e.g. during a
- * large one-time backfill) causes most of them to fail with HTTP 429. A steady 5-minute
+ * large one-time backfill) causes most of them to fail with HTTP 429. A steady scheduled
  * poll only ever has a handful of new items per run, so sequential batching costs very
  * little latency in normal operation.
  */

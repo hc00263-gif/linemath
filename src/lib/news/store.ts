@@ -51,7 +51,8 @@ export async function filterUnseen(items: NewsItem[]): Promise<NewsItem[]> {
   if (items.length === 0) return [];
   const deduped = dedupeById(items);
   const redis = getClient();
-  const alreadySeenFlags = await Promise.all(deduped.map((item) => redis.sismember(SEEN_SET_KEY, item.id)));
+  // One command for the whole batch: a command per headline would use up the free Redis plan.
+  const alreadySeenFlags = await redis.smismember(SEEN_SET_KEY, deduped.map((item) => item.id));
   return deduped.filter((_, index) => alreadySeenFlags[index] === 0);
 }
 

@@ -3,7 +3,7 @@ import { fetchAllSources } from "@/lib/news/rss";
 import { filterUnseen, isStoreConfigured, saveItems } from "@/lib/news/store";
 import { classifyItems } from "@/lib/news/classify";
 import { notifyMajorItems } from "@/lib/news/push";
-import { safeEqual } from "@/lib/security";
+import { isScheduledCall } from "@/lib/scheduler";
 import { checkPriceAlerts, type CheckSummary } from "@/lib/alerts/store";
 import { gradePickem } from "@/lib/pickem/store";
 import { recordLineHistory } from "@/lib/hub/history";
@@ -14,18 +14,13 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
- * Ingest endpoint, called on a schedule (GitHub Actions, every 5 min) rather than
+ * Ingest endpoint, called on a schedule (QStash every 30 min, GitHub Actions as a backup) rather than
  * Vercel's own cron — the Hobby plan only allows once-daily cron jobs, far too slow
- * for "near real time" news. Secured with a shared secret so it can't be spammed
+ * for "near real time" news. Only signed or shared-secret calls are accepted, so it can't be spammed
  * by an outsider who finds the URL.
  */
 export async function POST(request: NextRequest) {
-  const expected = process.env.NEWS_INGEST_SECRET;
-  if (!expected) {
-    return NextResponse.json({ error: "NEWS_INGEST_SECRET is not configured" }, { status: 500 });
-  }
-  const provided = request.headers.get("x-news-ingest-secret");
-  if (!safeEqual(provided, expected)) {
+  if (!(await isScheduledCall(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -33,7 +28,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "News store is not configured (missing Upstash env vars)" }, { status: 500 });
   }
 
-  // Price alerts ride on this every-5-minutes schedule rather than a second cron and secret.
+  // Price alerts ride on this schedule rather than a second cron and secret.
   let alerts: CheckSummary | { error: string };
   try {
     alerts = await checkPriceAlerts();
@@ -107,5 +102,5 @@ export async function POST(request: NextRequest) {
 
 // Allow a quick manual/browser check that the route is alive without triggering a full run.
 export async function GET() {
-  return NextResponse.json({ ok: true, message: "POST with the x-news-ingest-secret header to run ingestion." });
+  return NextResponse.json({ ok: true, message: "Scheduled endpoint." });
 }

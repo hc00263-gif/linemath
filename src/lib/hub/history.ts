@@ -1,6 +1,6 @@
 import { Redis } from "@upstash/redis";
 import { HUB_LEAGUES } from "./leagues";
-import { getHubBoard, isHubConfigured } from "./store";
+import { getHubBoard, getHubIndex, isHubConfigured } from "./store";
 import { fairLine, mainLine } from "./games";
 import { gameSlug, parseHubTime } from "./slugs";
 import type { HubGame } from "./types";
@@ -69,10 +69,13 @@ export async function recordLineHistory(now: Date = new Date()): Promise<{ board
   const summary = { boards: 0, games: 0 };
   if (!isHubConfigured()) return summary;
   const r = redis();
-  for (const { slug: league } of HUB_LEAGUES) {
+  // Boards are large, so the small index decides which ones are worth downloading.
+  const [index, seen] = await Promise.all([getHubIndex(), r.mget<(string | null)[]>(HUB_LEAGUES.map((l) => lastKey(l.slug)))]);
+  for (const [i, { slug: league }] of HUB_LEAGUES.entries()) {
+    const last = seen[i];
+    if (last && index?.leagues?.[league]?.updated === last) continue;
     const board = await getHubBoard(league);
     if (!board) continue;
-    const last = await r.get<string>(lastKey(league));
     if (last === board.updated) continue;
     summary.boards++;
     for (const game of board.games) {
