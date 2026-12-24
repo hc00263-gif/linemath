@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchAllSources } from "@/lib/news/rss";
-import { filterUnseen, isStoreConfigured, saveItems } from "@/lib/news/store";
-import { classifyItems } from "@/lib/news/classify";
+import { filterUnseen, getRecentItems, isStoreConfigured, saveItems } from "@/lib/news/store";
+import { alertable, classifyItems, pickUnsorted } from "@/lib/news/classify";
 import { notifyMajorItems } from "@/lib/news/push";
 import { isScheduledCall } from "@/lib/scheduler";
 import { checkPriceAlerts, type CheckSummary } from "@/lib/alerts/store";
@@ -73,11 +73,14 @@ export async function POST(request: NextRequest) {
   try {
     const fetched = await fetchAllSources();
     const unseen = await filterUnseen(fetched);
-    const classified = await classifyItems(unseen);
+    // Save before sorting, so a slow model can never cost us a story.
+    await saveItems(unseen);
+    const unsorted = pickUnsorted(unseen, await getRecentItems(200));
+    const classified = await classifyItems(unsorted);
     await saveItems(classified);
 
     try {
-      await notifyMajorItems(classified);
+      await notifyMajorItems(alertable(classified));
     } catch (err) {
       // Push failures shouldn't fail the whole ingest run — the items are already saved.
       console.error(`[news] push notification step failed: ${err instanceof Error ? err.message : String(err)}`);
@@ -87,6 +90,8 @@ export async function POST(request: NextRequest) {
       ok: true,
       fetched: fetched.length,
       new: unseen.length,
+      unsorted: unsorted.length,
+      sorted: classified.length,
       major: classified.filter((item) => item.isMajor === true).length,
       alerts,
       pickem,
