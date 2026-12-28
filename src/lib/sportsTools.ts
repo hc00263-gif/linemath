@@ -1,12 +1,16 @@
+import { usingMockGames } from "@/lib/sports";
+
 export interface SportsToolMeta {
   slug: string;
   title: string;
   shortTitle: string;
   description: string;
+  /** Shows placeholder games while usingMockGames() is true, so menus and lists leave it out. */
+  demoGames?: boolean;
 }
 
 /** Single source of truth for sports-data tool routes/nav/homepage cards. */
-export const SPORTS_TOOLS: SportsToolMeta[] = [
+const ALL_SPORTS_TOOLS: SportsToolMeta[] = [
   {
     slug: "prop-checker",
     title: "Player Prop Checker: NBA, NHL & NFL Hit Rates",
@@ -45,12 +49,14 @@ export const SPORTS_TOOLS: SportsToolMeta[] = [
   },
   {
     slug: "calendar",
+    demoGames: true,
     title: "Sports Calendar — NBA, NFL, NHL, MLB & Tennis Majors",
     shortTitle: "Calendar",
     description: "Upcoming games across every major US league, plus all four tennis majors.",
   },
   {
     slug: "matches",
+    demoGames: true,
     title: "Match Lookup",
     shortTitle: "Match Lookup",
     description: "Search upcoming and recent games across NBA, NFL, NHL, and MLB.",
@@ -69,6 +75,14 @@ export const SPORTS_TOOLS: SportsToolMeta[] = [
   },
 ];
 
+export function getVisibleSportsTools(mockGames: boolean): SportsToolMeta[] {
+  return ALL_SPORTS_TOOLS.filter((tool) => !(mockGames && tool.demoGames));
+}
+
+/** The tools to link to: menu, home page and structured data. */
+export const SPORTS_TOOLS: SportsToolMeta[] = getVisibleSportsTools(usingMockGames());
+
+/** Looks up any tool, hidden ones included, so their pages still work when opened directly. */
 export function getSportsTool(slug: string): SportsToolMeta | undefined {
-  return SPORTS_TOOLS.find((tool) => tool.slug === slug);
+  return ALL_SPORTS_TOOLS.find((tool) => tool.slug === slug);
 }

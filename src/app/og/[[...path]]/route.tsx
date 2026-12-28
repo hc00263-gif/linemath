@@ -1,6 +1,6 @@
 import { CALCULATORS } from "@/lib/calculators";
 import { GUIDES } from "@/lib/guides";
-import { SPORTS_TOOLS } from "@/lib/sportsTools";
+import { getSportsTool } from "@/lib/sportsTools";
 import { oddsFacts, slugToOdds } from "@/lib/oddsPages";
 import { getHubLeague } from "@/lib/hub/leagues";
 import { getHubBoard } from "@/lib/hub/store";
@@ -127,7 +127,7 @@ async function cardFor(path: string[]): Promise<{ card: OgCard; maxAge: number }
     }
   }
 
-  const tool = SPORTS_TOOLS.find((t) => t.slug === first);
+  const tool = getSportsTool(first);
   if (tool) return { card: { kicker: "LineMath", title: tool.shortTitle, subtitle: tool.description }, maxAge: DAY };
 
   return { card: HOME, maxAge: DAY };

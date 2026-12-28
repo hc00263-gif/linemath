@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CALCULATORS } from "@/lib/calculators";
 import { SPORTS_TOOLS } from "@/lib/sportsTools";
+import { usingMockGames } from "@/lib/sports";
 import { GUIDES } from "@/lib/guides";
 import { PHOTOS, type Photo } from "@/lib/photos";
 import { SITE_URL } from "@/lib/seo";
@@ -69,7 +70,7 @@ const GROUPS: { title: string; slugs: string[] }[] = [
   { title: "Fantasy and tracking", slugs: ["fantasy-points-calculator", "draft-pick-calculator", "bet-tracker"] },
   { title: "Odds boards", slugs: ["prop-checker", "props/nba", "best-odds", "futures", "news"] },
   { title: "Play for free", slugs: ["daily", "pickem"] },
-  { title: "Scores and players", slugs: ["calendar", "matches", "players"] },
+  { title: usingMockGames() ? "Players" : "Scores and players", slugs: ["calendar", "matches", "players"] },
 ];
 
 const GUIDE_ROWS: { slug: string; photo: Photo; size: string; position?: string }[] = [
@@ -193,7 +194,7 @@ export default async function Home() {
           <h2 id="calculators-heading" className="font-display text-[clamp(44px,6vw,96px)] leading-[0.9] font-extrabold tracking-tight uppercase">
             Every calculator
           </h2>
-          {GROUPS.map((group) => (
+          {GROUPS.filter((group) => group.slugs.some((slug) => bySlug.has(slug))).map((group) => (
             <div key={group.title} data-reveal>
               <h3 className="sticky top-0 z-10 mt-16 mb-4 bg-ink py-2 font-display text-[clamp(22px,2.1vw,30px)] font-bold tracking-tight text-accent-on-ink uppercase sm:top-[64px]">
                 {group.title}
