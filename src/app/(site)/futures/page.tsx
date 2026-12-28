@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
+import { futuresIndexMetadata } from "@/lib/futures/metadata";
 import { FUTURES_MARKETS, loadFuturesBoard } from "@/lib/futures/espn";
 import { seasonLabel } from "@/lib/futures/labels";
 import { FuturesTable } from "@/components/futures/FuturesTable";
@@ -9,12 +10,7 @@ import { BreadcrumbSchema } from "@/components/layout/Schema";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Championship Odds: Super Bowl, NBA, Stanley Cup & World Series Futures",
-  description:
-    "Futures odds for the Super Bowl, NBA Finals, Stanley Cup, College Football Playoff and World Series, with each team's fair chance once the sportsbook's margin is removed.",
-  path: "/futures",
-});
+export const metadata: Metadata = futuresIndexMetadata();
 
 export default async function FuturesIndex() {
   const boards = await Promise.all(FUTURES_MARKETS.map((m) => loadFuturesBoard(m)));

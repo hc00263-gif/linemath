@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
+import { futuresMarketMetadata } from "@/lib/futures/metadata";
 import { FUTURES_MARKETS, getFuturesMarket, loadFuturesBoard } from "@/lib/futures/espn";
 import { weekAgoPrices } from "@/lib/futures/store";
 import { seasonLabel } from "@/lib/futures/labels";
@@ -20,11 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ market: string }> }): Promise<Metadata> {
   const m = getFuturesMarket((await params).market);
   if (!m) return { title: "Not found", robots: { index: false } };
-  return pageMetadata({
-    title: `${m.label} Odds: Every Team's Price & Fair Chance to Win`,
-    description: `Current ${m.label} futures odds for every team, the win chance each price implies, the fair chance with the sportsbook's margin removed, and how the odds moved this week.`,
-    path: `/futures/${m.slug}`,
-  });
+  return futuresMarketMetadata(m);
 }
 
 const fmt = (a: number) => (a > 0 ? `+${a}` : `${a}`);
